@@ -1,0 +1,10 @@
+fragment roleSettings on Role {
+  id
+  isAdmin
+  name
+  rolePermissionsByRoleId {
+    nodes {
+      ...rolePermission
+    }
+  }
+}

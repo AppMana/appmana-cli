@@ -1,0 +1,14 @@
+fragment lease on CoordinationV1Lease {
+  metadata {
+    name
+    annotations
+    labels
+  }
+  spec {
+    acquireTime
+    holderIdentity
+    leaseDurationSeconds
+    leaseTransitions
+    renewTime
+  }
+}

@@ -1,0 +1,10 @@
+query getFbCampaignIds($access_token: String!, $account: String!, $after: String, $limit: Int) {
+  fbCampaigns(access_token: $access_token, account: $account, after: $after, limit: $limit) {
+    data {
+      id
+    }
+    paging {
+      ...fbPaging
+    }
+  }
+}

@@ -1,0 +1,15 @@
+mutation updateBuildProject(
+  $cluster: String!
+  $namespace: String!
+  $name: String!
+  $mergePatch: JSON!
+) {
+  patchBuildNamespacedBuildProject(
+    cluster: $cluster
+    namespace: $namespace
+    name: $name
+    input: $mergePatch
+  ) {
+    ...buildProject
+  }
+}

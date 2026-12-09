@@ -1,0 +1,12 @@
+fragment fbAdSet on FbAdset {
+  status
+  start_time
+  daily_budget
+  budget_remaining
+  id
+  name
+  end_time
+  lifetime_budget
+  effective_status
+  campaign_id
+}

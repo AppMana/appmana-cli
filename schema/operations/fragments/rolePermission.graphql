@@ -1,0 +1,11 @@
+fragment rolePermission on RolePermission {
+  id
+  has
+  permission
+  roleByRoleId {
+    ...role
+  }
+  permissionInfoByPermission {
+    ...permissionInfo
+  }
+}

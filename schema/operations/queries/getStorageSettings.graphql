@@ -1,0 +1,10 @@
+query getStorageSettings($projectId: BigInt!) {
+  projectById(id: $projectId) {
+    id
+    storageSettingsByProjectId {
+      nodes {
+        ...storageSettings
+      }
+    }
+  }
+}

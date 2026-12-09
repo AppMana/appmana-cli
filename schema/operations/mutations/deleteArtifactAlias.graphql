@@ -1,0 +1,6 @@
+mutation deleteArtifactAlias($cluster: String!, $namespace: String!, $name: String!) {
+  deleteBuildNamespacedArtifactAlias(cluster: $cluster, namespace: $namespace, name: $name) {
+    status
+    message
+  }
+}

@@ -1,0 +1,8 @@
+mutation deleteHelmRelease($cluster: String!, $namespace: String!, $name: String!) {
+  deleteHelmV2NamespacedHelmRelease(cluster: $cluster, namespace: $namespace, name: $name) {
+    message
+    details {
+      uid
+    }
+  }
+}

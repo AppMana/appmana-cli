@@ -1,0 +1,5 @@
+mutation storeFbBudgetRecords($records: [FbBudgetRecordInputRecordInput!]!) {
+  storeBudgetRecords(input: {records: $records}) {
+    integer
+  }
+}

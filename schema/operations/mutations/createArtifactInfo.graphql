@@ -1,0 +1,7 @@
+mutation createArtifactInfo($artifactInfo: ArtifactInfoInput!) {
+  createArtifactInfo(input: {artifactInfo: $artifactInfo}) {
+    artifactInfo {
+      ...artifactInfo
+    }
+  }
+}

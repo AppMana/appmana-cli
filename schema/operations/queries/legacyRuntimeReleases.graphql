@@ -1,0 +1,28 @@
+query legacyRuntimeReleases($cluster: String!) {
+  buildToStreamLegacyRuntimeReleases(cluster: $cluster) {
+    namespace
+    name
+    uid
+    resourceVersion
+    chart
+    suspended
+    project
+    artifactId
+    deployments
+    replicas
+    livePods
+    streamingDeployments { namespace name phase readyReplicas artifact }
+  }
+}
+
+mutation retireLegacyRuntimeRelease($cluster: String!, $namespace: String!, $name: String!) {
+  buildToStreamRetireLegacyRuntimeRelease(cluster: $cluster, namespace: $namespace, name: $name) {
+    namespace
+    name
+    uid
+    resourceVersion
+    chart
+    project
+    artifactId
+  }
+}

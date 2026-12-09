@@ -1,0 +1,7 @@
+mutation deleteStripeInfo($userId: String!) {
+  deleteStripeInfoByUserId(input: {userId: $userId}) {
+    stripeInfo {
+      id
+    }
+  }
+}

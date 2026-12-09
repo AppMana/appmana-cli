@@ -1,0 +1,39 @@
+query getPipelineRuns($cluster: String!, $namespace: String!, $labelSelector: String) {
+  listTektonDevV1NamespacedPipelineRun(cluster: $cluster, namespace: $namespace, labelSelector: $labelSelector) {
+    items {
+      metadata {
+        name
+        uid
+        labels
+      }
+      spec {
+        pipelineRef {
+          name
+        }
+      }
+      status {
+        startTime
+        completionTime
+        # The resolved pipeline: its tasks and finally tasks are every task the run will report.
+        pipelineSpec
+        skippedTasks {
+          name
+          reason
+        }
+        conditions {
+          lastTransitionTime
+          message
+          reason
+          status
+          type
+        }
+        childReferences {
+          apiVersion
+          kind
+          name
+          pipelineTaskName
+        }
+      }
+    }
+  }
+}

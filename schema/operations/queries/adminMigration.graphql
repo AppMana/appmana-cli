@@ -1,0 +1,20 @@
+query adminMigration($cluster: String!) {
+  listHelmV2HelmReleaseForAllNamespaces(cluster: $cluster) {
+    items { ...helmRelease }
+  }
+  listBuildBuildProjectForAllNamespaces(cluster: $cluster) {
+    items { ...buildProject }
+  }
+  listBuildStreamingDeploymentForAllNamespaces(cluster: $cluster) {
+    items { ...streamingDeployment }
+  }
+  listBuildProjectAdoptionForAllNamespaces(cluster: $cluster) {
+    items { ...projectAdoption }
+  }
+}
+
+mutation requestCandidateBuild($cluster: String!, $namespace: String!, $input: BuildRequestInput!) {
+  createBuildNamespacedBuildRequest(cluster: $cluster, namespace: $namespace, input: $input) {
+    metadata { name namespace }
+  }
+}

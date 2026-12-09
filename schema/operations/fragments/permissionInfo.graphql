@@ -1,0 +1,5 @@
+fragment permissionInfo on PermissionInfo {
+  id
+  name
+  description
+}

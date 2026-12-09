@@ -1,0 +1,7 @@
+fragment facebookSettings on Creative {
+  id
+  facebook16To9
+  facebook191To1
+  facebook1To1
+  facebook9To16
+}

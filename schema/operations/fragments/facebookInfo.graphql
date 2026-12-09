@@ -1,0 +1,7 @@
+fragment facebookInfo on FacebookInfo {
+  id
+  userId
+  accessToken
+  adsAccountId
+  invalid
+}

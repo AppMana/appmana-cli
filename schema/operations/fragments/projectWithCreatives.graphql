@@ -1,0 +1,8 @@
+fragment projectWithCreatives on Project {
+  ...projectHeader
+  creativesByProjectId {
+    nodes {
+      ...creative
+    }
+  }
+}

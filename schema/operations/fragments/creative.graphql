@@ -1,0 +1,11 @@
+fragment creative on Creative {
+  ...creativeHeader
+  sessionsByCreativeId(orderBy: [STARTED_AT_ASC]) {
+    nodes {
+      ...session
+    }
+  }
+  recentBuild {
+    ...build
+  }
+}

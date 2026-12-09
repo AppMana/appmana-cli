@@ -1,0 +1,7 @@
+query getHelmReleasesAll($cluster: String!) {
+  listHelmV2HelmReleaseForAllNamespaces(cluster: $cluster) {
+    items {
+      ...helmRelease
+    }
+  }
+}

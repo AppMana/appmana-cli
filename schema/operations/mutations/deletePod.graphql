@@ -1,0 +1,5 @@
+mutation deletePod($cluster: String!, $namespace: String!, $name: String!, $gracePeriod: Int) {
+  deleteCoreV1NamespacedPod(cluster: $cluster, namespace: $namespace, name: $name, gracePeriodSeconds: $gracePeriod) {
+    ...pod
+  }
+}

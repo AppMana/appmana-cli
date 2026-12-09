@@ -1,0 +1,29 @@
+fragment artifactAlias on ArtifactAlias {
+  apiVersion
+  kind
+  metadata {
+    name
+    namespace
+    uid
+    generation
+    resourceVersion
+  }
+  spec {
+    alias
+    targetRef {
+      kind
+      name
+    }
+  }
+  status {
+    phase
+    observedGeneration
+    url
+    conditions {
+      type
+      status
+      reason
+      message
+    }
+  }
+}

@@ -1,0 +1,10 @@
+query getFbInsights($access_token: String!, $id: String!, $date_preset: FbDatePreset, $level: FbInsightLevel, $filtering: [FbFilter!], $time_range: FbTimeRange) {
+  fbInsights(access_token: $access_token, id: $id, date_preset: $date_preset, level: $level, filtering: $filtering, time_range: $time_range) {
+    data {
+      ...fbInsight
+    }
+    paging {
+      ...fbPaging
+    }
+  }
+}

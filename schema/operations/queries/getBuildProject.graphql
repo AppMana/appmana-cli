@@ -1,0 +1,5 @@
+query getBuildProject($cluster: String!, $namespace: String!, $name: String!) {
+  readBuildNamespacedBuildProject(cluster: $cluster, namespace: $namespace, name: $name) {
+    ...buildProject
+  }
+}

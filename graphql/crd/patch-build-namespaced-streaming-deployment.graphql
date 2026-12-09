@@ -1,0 +1,167 @@
+mutation cliPatchBuildNamespacedStreamingDeployment($namespace: String!, $name: String!, $pretty: String, $dryRun: String, $fieldManager: String, $fieldValidation: String, $force: Boolean, $input: JSON!, $cluster: String!) {
+  patchBuildNamespacedStreamingDeployment(
+    namespace: $namespace
+    name: $name
+    pretty: $pretty
+    dryRun: $dryRun
+    fieldManager: $fieldManager
+    fieldValidation: $fieldValidation
+    force: $force
+    input: $input
+    cluster: $cluster
+  ) {
+    apiVersion
+    kind
+    metadata {
+      annotations
+      creationTimestamp
+      deletionGracePeriodSeconds
+      deletionTimestamp
+      finalizers
+      generateName
+      generation
+      labels
+      managedFields {
+        apiVersion
+        fieldsType
+        fieldsV1
+        manager
+        operation
+        subresource
+        time
+      }
+      name
+      namespace
+      ownerReferences {
+        apiVersion
+        blockOwnerDeletion
+        controller
+        kind
+        name
+        uid
+      }
+      resourceVersion
+      selfLink
+      uid
+    }
+    spec {
+      releasePolicy
+      artifactRef {
+        name
+      }
+      clusterTargetRef {
+        name
+      }
+      graphics {
+        linux
+        windows
+      }
+      jobWorkerCount
+      platforms {
+        linux
+        windows
+      }
+      presentation {
+        analytics {
+          metaPixelIds
+          tiktokPixelIds
+        }
+        fallbackUrl
+        forcePortrait
+        metadata
+        playerMaxWidth
+      }
+      projectRef {
+        name
+      }
+      resources {
+        limits {
+          cpu
+          gpuMemoryGiB
+          gpuMemoryMiB
+          memory
+        }
+        requested {
+          cpu
+          gpuCount
+          gpuMemoryGiB
+          gpuMemoryMiB
+          memory
+        }
+      }
+      scaling {
+        idleSeconds
+        maxReplicas
+        minReplicas
+      }
+      settings {
+        allowLocalRelays
+        allowRemoteRelays
+        batchmodeResizableFrameLifetime
+        batchmodeWarmupHeight
+        batchmodeWarmupWidth
+        cudaCheckpointOnIdle
+        h264RecoveryAnchorInterval
+        ltrFrames
+        maxBitrate
+        maxEncodingDimension
+        maxPlayoutDelay
+        minBitrate
+        minPlayoutDelay
+        nvEncoderP
+        nvencHevc
+        osProcessParking
+        parkSettleSeconds
+        parkVramWhenIdle
+        quitInsteadOfIdle
+        recordSessionVideo
+        relayOnly
+        sessionRecordingMaxMiB
+        sessionRecordingMaxSeconds
+        smoothPacketPacing
+        supportedProtocolsTcp
+        supportedProtocolsUdp
+        targetFrameRate
+        targetUrl
+        traceSessionInputs
+        useFrameRateControl
+        useHardwareEncoder
+        useInputSystemMultiThreaded
+        vbvFrames
+        webRtcPipelineDiagnostics
+      }
+    }
+    status {
+      artifactRef {
+        name
+      }
+      conditions {
+        lastTransitionTime
+        message
+        observedGeneration
+        reason
+        status
+        type
+      }
+      effectiveResources {
+        cpu
+        gpuCount
+        gpuMemoryGiB
+        gpuMemoryMiB
+        memory
+      }
+      kopf
+      observedGeneration
+      phase
+      readyReplicas
+      recordingIdentity
+      releaseRef {
+        name
+        namespace
+        uid
+      }
+      runtimeNamespace
+      url
+    }
+  }
+}

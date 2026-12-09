@@ -1,0 +1,30 @@
+query getFbAds($access_token: String!, $account: String!, $limit: Int, $after: String, $filtering: [FbFilter!]) {
+  fbAds(access_token: $access_token, account: $account, limit: $limit, after: $after, filtering: $filtering) {
+    data {
+      name
+      id
+      adset_id
+      campaign_id
+      effective_status
+      creative {
+        object_story_spec {
+          link_data {
+            link
+          }
+          template_data {
+            link
+          }
+        }
+        asset_feed_spec {
+          link_urls {
+            website_url
+            display_url
+          }
+        }
+      }
+    }
+    paging {
+      ...fbPaging
+    }
+  }
+}

@@ -1,0 +1,89 @@
+mutation cliPatchBuildNamespacedWorkspaceClaim($namespace: String!, $name: String!, $pretty: String, $dryRun: String, $fieldManager: String, $fieldValidation: String, $force: Boolean, $input: JSON!, $cluster: String!) {
+  patchBuildNamespacedWorkspaceClaim(
+    namespace: $namespace
+    name: $name
+    pretty: $pretty
+    dryRun: $dryRun
+    fieldManager: $fieldManager
+    fieldValidation: $fieldValidation
+    force: $force
+    input: $input
+    cluster: $cluster
+  ) {
+    apiVersion
+    kind
+    metadata {
+      annotations
+      creationTimestamp
+      deletionGracePeriodSeconds
+      deletionTimestamp
+      finalizers
+      generateName
+      generation
+      labels
+      managedFields {
+        apiVersion
+        fieldsType
+        fieldsV1
+        manager
+        operation
+        subresource
+        time
+      }
+      name
+      namespace
+      ownerReferences {
+        apiVersion
+        blockOwnerDeletion
+        controller
+        kind
+        name
+        uid
+      }
+      resourceVersion
+      selfLink
+      uid
+    }
+    spec {
+      displayName
+      executionClassRef {
+        name
+      }
+      principal
+      requester {
+        attestation
+      }
+    }
+    status {
+      conditions {
+        lastTransitionTime
+        message
+        observedGeneration
+        reason
+        status
+        type
+      }
+      kopf
+      moderation {
+        decisions {
+          observedGeneration
+          outcome
+          reason
+          reviewer
+        }
+      }
+      namespaces {
+        build
+        control
+        runtime
+      }
+      observedGeneration
+      phase
+      requester {
+        accountCreatedAt
+        email
+        emailVerified
+      }
+    }
+  }
+}

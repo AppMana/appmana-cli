@@ -1,0 +1,10 @@
+query getSessions($creativeId: BigInt!) {
+  creativeById(id: $creativeId) {
+    id
+    sessionsByCreativeId(orderBy: [STARTED_AT_ASC]) {
+      nodes {
+        ...session
+      }
+    }
+  }
+}

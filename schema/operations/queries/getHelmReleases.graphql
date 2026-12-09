@@ -1,0 +1,7 @@
+query getHelmReleases($cluster: String!, $namespace: String!, $fieldSelector: String) {
+  listHelmV2NamespacedHelmRelease(cluster: $cluster, namespace: $namespace, fieldSelector: $fieldSelector) {
+    items {
+      ...helmRelease
+    }
+  }
+}

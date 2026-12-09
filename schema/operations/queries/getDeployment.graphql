@@ -1,0 +1,5 @@
+query getDeployment($cluster: String!, $namespace: String!, $name: String!) {
+  readAppsV1NamespacedDeployment(cluster: $cluster, namespace: $namespace, name: $name) {
+    ...deployment
+  }
+}

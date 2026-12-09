@@ -1,0 +1,7 @@
+mutation updateArtifactInfo($artifactId: String!, $artifactInfo: ArtifactInfoPatch!) {
+  updateArtifactInfoByArtifactId(input: {artifactId: $artifactId, artifactInfoPatch: $artifactInfo}) {
+    artifactInfo {
+      ...artifactInfo
+    }
+  }
+}

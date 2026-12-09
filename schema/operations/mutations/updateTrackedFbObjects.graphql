@@ -1,0 +1,5 @@
+mutation updateTrackedFbObjects($records: [FbTrackedObjectInputRecordInput]) {
+  updateTrackedObjects(input: {records: $records }) {
+    integer
+  }
+}

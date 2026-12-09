@@ -1,0 +1,22 @@
+query getFbAdsData($access_token: String!) {
+  fbAdAccounts(access_token: $access_token) {
+    data {
+      ...fbAdAccount
+      campaigns {
+        data {
+          ...fbCampaign
+          adsets {
+            data {
+              ...fbAdSet
+              ads {
+                data {
+                  ...fbAd
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

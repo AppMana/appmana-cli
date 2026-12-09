@@ -1,0 +1,8 @@
+query sourceRepositoryFolders($repository: String!, $revision: String!, $path: String!, $page: Int!) {
+  sourceRepositoryDirectory(repository: $repository, revision: $revision, path: $path, page: $page) {
+    state
+    message
+    directories { name path }
+    hasMore
+  }
+}

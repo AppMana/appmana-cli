@@ -1,0 +1,5 @@
+query getDataForUrl($path: String!) {
+  getDataForUrl(urlPath: $path) {
+    ...dataForUrl
+  }
+}

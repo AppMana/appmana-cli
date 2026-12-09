@@ -1,0 +1,7 @@
+query getGeneralProjectSettings($projectId: BigInt!) {
+  projectById(id: $projectId) {
+    id
+    name
+    description
+  }
+}

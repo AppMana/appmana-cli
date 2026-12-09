@@ -1,0 +1,18 @@
+fragment creativeHeader on Creative {
+  id
+  projectId
+  name
+  description
+  archivedAt
+  projectByProjectId {
+    id
+    name
+    userEntityByOwner {
+      id
+      username
+      profilePictureByUserId {
+        ...profilePicture
+      }
+    }
+  }
+}

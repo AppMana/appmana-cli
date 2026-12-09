@@ -1,0 +1,45 @@
+mutation cliDeleteBuildCollectionExecutionClass($pretty: String, $allowWatchBookmarks: Boolean, $continue: String, $fieldSelector: String, $labelSelector: String, $limit: Int, $resourceVersion: String, $resourceVersionMatch: String, $sendInitialEvents: Boolean, $shardSelector: String, $timeoutSeconds: Int, $watch: Boolean, $cluster: String!) {
+  deleteBuildCollectionExecutionClass(
+    pretty: $pretty
+    allowWatchBookmarks: $allowWatchBookmarks
+    continue: $continue
+    fieldSelector: $fieldSelector
+    labelSelector: $labelSelector
+    limit: $limit
+    resourceVersion: $resourceVersion
+    resourceVersionMatch: $resourceVersionMatch
+    sendInitialEvents: $sendInitialEvents
+    shardSelector: $shardSelector
+    timeoutSeconds: $timeoutSeconds
+    watch: $watch
+    cluster: $cluster
+  ) {
+    apiVersion
+    code
+    details {
+      causes {
+        field
+        message
+        reason
+      }
+      group
+      kind
+      name
+      retryAfterSeconds
+      uid
+    }
+    kind
+    message
+    metadata {
+      continue
+      remainingItemCount
+      resourceVersion
+      selfLink
+      shardInfo {
+        selector
+      }
+    }
+    reason
+    status
+  }
+}

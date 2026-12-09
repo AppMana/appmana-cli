@@ -1,0 +1,17 @@
+fragment fbAd on FbAd {
+  id
+  name
+  status
+  tracking_specs {
+    fb_pixel
+  }
+  creative {
+    id
+    body
+    object_story_spec {
+      link_data {
+        link
+      }
+    }
+  }
+}

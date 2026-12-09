@@ -1,0 +1,9 @@
+query getPermissionsForRole($roleId: BigInt!) {
+  roleById(id: $roleId) {
+    rolePermissionsByRoleId {
+      nodes {
+        ...rolePermission
+      }
+    }
+  }
+}

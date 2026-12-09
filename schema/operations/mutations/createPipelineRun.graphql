@@ -1,0 +1,8 @@
+mutation createPipelineRun($cluster: String!, $namespace: String!, $input: DevTektonV1PipelineRunInput!) {
+  createTektonDevV1NamespacedPipelineRun(cluster: $cluster, namespace: $namespace, input: $input) {
+    metadata {
+      name
+      uid
+    }
+  }
+}

@@ -1,0 +1,7 @@
+query getBuildArtifacts($cluster: String!, $namespace: String!, $labelSelector: String) {
+  listBuildNamespacedBuildArtifact(cluster: $cluster, namespace: $namespace, labelSelector: $labelSelector) {
+    items {
+      ...buildArtifact
+    }
+  }
+}

@@ -1,0 +1,5 @@
+mutation storeFbAdSpendRecords($records: [FbAdSpendRecordInputRecordInput!]!) {
+  storeAdSpendRecords(input: {records: $records}) {
+    integer
+  }
+}

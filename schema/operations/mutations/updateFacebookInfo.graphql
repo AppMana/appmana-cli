@@ -1,0 +1,10 @@
+mutation updateFacebookInfo($userId: String!, $newData: FacebookInfoPatch!) {
+  updateFacebookInfoByUserId(input: {userId: $userId, facebookInfoPatch: $newData}) {
+    facebookInfo {
+      id
+      userId
+      accessToken
+      adsAccountId
+    }
+  }
+}

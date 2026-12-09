@@ -1,0 +1,5 @@
+query getHelmRelease($cluster: String!, $name: String!, $namespace: String!) {
+  readHelmV2NamespacedHelmRelease(cluster: $cluster, namespace: $namespace, name: $name) {
+    ...helmRelease
+  }
+}

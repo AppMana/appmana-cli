@@ -1,0 +1,22 @@
+query promRange($type: PromQueryType!, $artifactId: String!, $start: JSON!, $end: JSON!, $step: JSON!, $timeout: String, $namespace: String, $project: String, $cluster: String) {
+  deploymentPromRangeQuery(type: $type, artifactId: $artifactId, start: $start, end: $end, step: $step, timeout: $timeout, namespace: $namespace, project: $project, cluster: $cluster) {
+    data {
+      resultType
+      ... on Matrix {
+        result {
+          metric {
+            name
+            labels {
+              key
+              value
+            }
+          }
+          values {
+            time
+            value
+          }
+        }
+      }
+    }
+  }
+}

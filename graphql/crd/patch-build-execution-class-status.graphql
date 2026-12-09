@@ -1,0 +1,126 @@
+mutation cliPatchBuildExecutionClassStatus($name: String!, $pretty: String, $dryRun: String, $fieldManager: String, $fieldValidation: String, $force: Boolean, $input: JSON!, $cluster: String!) {
+  patchBuildExecutionClassStatus(
+    name: $name
+    pretty: $pretty
+    dryRun: $dryRun
+    fieldManager: $fieldManager
+    fieldValidation: $fieldValidation
+    force: $force
+    input: $input
+    cluster: $cluster
+  ) {
+    apiVersion
+    kind
+    metadata {
+      annotations
+      creationTimestamp
+      deletionGracePeriodSeconds
+      deletionTimestamp
+      finalizers
+      generateName
+      generation
+      labels
+      managedFields {
+        apiVersion
+        fieldsType
+        fieldsV1
+        manager
+        operation
+        subresource
+        time
+      }
+      name
+      namespace
+      ownerReferences {
+        apiVersion
+        blockOwnerDeletion
+        controller
+        kind
+        name
+        uid
+      }
+      resourceVersion
+      selfLink
+      uid
+    }
+    spec {
+      allowedBuildTargets
+      allowedClusterTargets
+      charts {
+        build {
+          name
+          version
+        }
+        streaming {
+          name
+          version
+        }
+      }
+      defaultResources {
+        cpu
+        gpuCount
+        gpuMemoryGiB
+        gpuMemoryMiB
+        memory
+      }
+      displayName
+      isolation {
+        networkPolicyProfile
+        runtimeClassName
+      }
+      maxConcurrentBuilds
+      maxDeployments
+      maxProjects
+      maximumResources {
+        cpu
+        gpuCount
+        gpuMemoryGiB
+        gpuMemoryMiB
+        memory
+      }
+      namespaceQuotaOverrides {
+        build {
+          cpu
+          gpuCount
+          memory
+        }
+        control {
+          cpu
+          gpuCount
+          memory
+        }
+        runtime {
+          cpu
+          gpuCount
+          memory
+        }
+      }
+      runtimeAppSettings
+      sessionVideoRecording
+      storage {
+        buildClass
+        runtimeClass
+      }
+      agentWorkspace {
+        enabled
+        groups
+        maxSandboxes
+        storage
+      }
+    }
+    status {
+      available
+      conditions {
+        lastTransitionTime
+        message
+        observedGeneration
+        reason
+        status
+        type
+      }
+      kopf
+      observedGeneration
+      phase
+    }
+  }
+}

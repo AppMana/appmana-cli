@@ -1,0 +1,38 @@
+query getFbAllBudgets($access_token: String!, $account: String!) {
+  fbAdAccount(access_token: $access_token, account: $account) {
+    campaigns {
+      data {
+        name
+        id
+        budget_remaining
+        daily_budget
+        lifetime_budget
+      }
+    }
+    adsets {
+      data {
+        name
+        id
+        budget_remaining
+        daily_budget
+        lifetime_budget
+        campaign_id
+      }
+    }
+    ads {
+      data {
+        name
+        id
+        adset_id
+        creative {
+          id
+          object_story_spec {
+            link_data {
+              link
+            }
+          }
+        }
+      }
+    }
+  }
+}

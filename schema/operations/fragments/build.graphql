@@ -1,0 +1,18 @@
+fragment build on Build {
+  id
+  name
+  startedAt
+  progress
+  endedAt
+  status
+  buildEventsByBuildId {
+    nodes {
+      ...buildEvent
+    }
+  }
+  buildMessagesByBuildId {
+    nodes {
+      ...buildMessage
+    }
+  }
+}

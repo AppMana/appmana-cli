@@ -1,0 +1,6 @@
+fragment fbAdAccount on FbAdAccount {
+  id
+  name
+  account_id
+  currency
+}

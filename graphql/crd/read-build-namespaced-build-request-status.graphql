@@ -1,0 +1,79 @@
+query cliReadBuildNamespacedBuildRequestStatus($namespace: String!, $name: String!, $pretty: String, $resourceVersion: String, $cluster: String!) {
+  readBuildNamespacedBuildRequestStatus(
+    namespace: $namespace
+    name: $name
+    pretty: $pretty
+    resourceVersion: $resourceVersion
+    cluster: $cluster
+  ) {
+    apiVersion
+    kind
+    metadata {
+      annotations
+      creationTimestamp
+      deletionGracePeriodSeconds
+      deletionTimestamp
+      finalizers
+      generateName
+      generation
+      labels
+      managedFields {
+        apiVersion
+        fieldsType
+        fieldsV1
+        manager
+        operation
+        subresource
+        time
+      }
+      name
+      namespace
+      ownerReferences {
+        apiVersion
+        blockOwnerDeletion
+        controller
+        kind
+        name
+        uid
+      }
+      resourceVersion
+      selfLink
+      uid
+    }
+    spec {
+      projectRef {
+        name
+      }
+      reason
+      revision
+      targets {
+        linux
+        webgl
+        windows
+      }
+    }
+    status {
+      artifactRefs {
+        name
+      }
+      completedAt
+      conditions {
+        lastTransitionTime
+        message
+        observedGeneration
+        reason
+        status
+        type
+      }
+      kopf
+      observedGeneration
+      phase
+      pipelineRuns {
+        name
+        namespace
+        uid
+      }
+      startedAt
+    }
+  }
+}

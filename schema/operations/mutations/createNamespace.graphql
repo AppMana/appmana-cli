@@ -1,0 +1,9 @@
+mutation createNamespace($cluster: String!, $namespace: String!) {
+  createCoreV1Namespace(cluster: $cluster, input: {metadata: {name: $namespace}}) {
+    metadata {
+      name
+      namespace
+      uid
+    }
+  }
+}

@@ -1,0 +1,41 @@
+mutation cliDeleteBuildArtifactRoute($name: String!, $pretty: String, $dryRun: String, $gracePeriodSeconds: Int, $ignoreStoreReadErrorWithClusterBreakingPotential: Boolean, $orphanDependents: Boolean, $propagationPolicy: String, $input: machineryPkgApisMetaV1DeleteOptionsInput, $cluster: String!) {
+  deleteBuildArtifactRoute(
+    name: $name
+    pretty: $pretty
+    dryRun: $dryRun
+    gracePeriodSeconds: $gracePeriodSeconds
+    ignoreStoreReadErrorWithClusterBreakingPotential: $ignoreStoreReadErrorWithClusterBreakingPotential
+    orphanDependents: $orphanDependents
+    propagationPolicy: $propagationPolicy
+    input: $input
+    cluster: $cluster
+  ) {
+    apiVersion
+    code
+    details {
+      causes {
+        field
+        message
+        reason
+      }
+      group
+      kind
+      name
+      retryAfterSeconds
+      uid
+    }
+    kind
+    message
+    metadata {
+      continue
+      remainingItemCount
+      resourceVersion
+      selfLink
+      shardInfo {
+        selector
+      }
+    }
+    reason
+    status
+  }
+}

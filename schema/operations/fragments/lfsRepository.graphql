@@ -1,0 +1,52 @@
+fragment lfsRepository on LfsRepository {
+  apiVersion
+  kind
+  metadata {
+    name
+    namespace
+    uid
+    generation
+    resourceVersion
+    creationTimestamp
+  }
+  spec {
+    source {
+      provider
+      revision
+      git {
+        repository
+      }
+      credentialBindingRef {
+        name
+      }
+    }
+    unlimited
+  }
+  status {
+    phase
+    observedGeneration
+    conditions {
+      type
+      status
+      reason
+      message
+      lastTransitionTime
+      observedGeneration
+    }
+    lfsConfiguration {
+      managed
+      unlimited
+      repository
+      revision
+      url
+      repositoryId
+      clientId
+      commitUrl
+    }
+    lfsObjects {
+      phase
+      objects
+      bytes
+    }
+  }
+}

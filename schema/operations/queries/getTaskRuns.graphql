@@ -1,0 +1,54 @@
+query getTaskRuns($cluster: String!, $namespace: String!, $labelSelector: String) {
+  listTektonDevV1NamespacedTaskRun(cluster: $cluster, namespace: $namespace, labelSelector: $labelSelector) {
+    items {
+      metadata {
+        name
+        uid
+        ownerReferences { kind uid }
+      }
+      spec {
+        taskRef {
+          name
+        }
+      }
+      status {
+        results {
+          name
+          value
+        }
+        steps {
+          name
+          container
+          terminationReason
+          waiting {
+            reason
+            message
+          }
+          running {
+            startedAt
+          }
+          terminated {
+            exitCode
+            reason
+            startedAt
+            finishedAt
+          }
+        }
+        sidecars {
+          name
+          container
+        }
+        startTime
+        completionTime
+        podName
+        conditions {
+          lastTransitionTime
+          message
+          reason
+          status
+          type
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+query getRoles($projectId: BigInt!) {
+  projectById(id: $projectId) {
+    id
+    rolesByProjectId {
+      nodes {
+        ...role
+      }
+    }
+  }
+}

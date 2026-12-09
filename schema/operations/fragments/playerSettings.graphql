@@ -1,0 +1,5 @@
+fragment playerSettings on Project {
+  id
+  watermark
+  concurrentUsers
+}

@@ -1,0 +1,5 @@
+fragment instagramSettings on Creative {
+  id
+  instagram1To1
+  instagram9To16
+}

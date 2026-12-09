@@ -1,0 +1,106 @@
+query cliReadBuildNamespacedLfsRepositoryStatus($namespace: String!, $name: String!, $pretty: String, $resourceVersion: String, $cluster: String!) {
+  readBuildNamespacedLfsRepositoryStatus(
+    namespace: $namespace
+    name: $name
+    pretty: $pretty
+    resourceVersion: $resourceVersion
+    cluster: $cluster
+  ) {
+    apiVersion
+    kind
+    metadata {
+      annotations
+      creationTimestamp
+      deletionGracePeriodSeconds
+      deletionTimestamp
+      finalizers
+      generateName
+      generation
+      labels
+      managedFields {
+        apiVersion
+        fieldsType
+        fieldsV1
+        manager
+        operation
+        subresource
+        time
+      }
+      name
+      namespace
+      ownerReferences {
+        apiVersion
+        blockOwnerDeletion
+        controller
+        kind
+        name
+        uid
+      }
+      resourceVersion
+      selfLink
+      uid
+    }
+    spec {
+      source {
+        credentialBindingRef {
+          name
+        }
+        git {
+          repository
+        }
+        plastic {
+          repository
+          server
+        }
+        provider
+        revision
+      }
+      unlimited
+    }
+    status {
+      conditions {
+        lastTransitionTime
+        message
+        observedGeneration
+        reason
+        status
+        type
+      }
+      kopf
+      lfsConfiguration {
+        clientId
+        commitUrl
+        managed
+        repository
+        repositoryId
+        revision
+        unlimited
+        url
+      }
+      lfsObjects {
+        attempt
+        base
+        bytes
+        commit
+        completedAt
+        endpoint
+        historyMissing
+        historyMissingNewest
+        historyMissingOldest
+        message
+        missing
+        missingOids
+        objects
+        phase
+        relocated
+        run
+        runSource
+        source
+        startedAt
+        verifiedCommit
+      }
+      observedGeneration
+      phase
+    }
+  }
+}

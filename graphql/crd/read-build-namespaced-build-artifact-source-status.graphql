@@ -1,0 +1,66 @@
+query cliReadBuildNamespacedBuildArtifactSourceStatus($namespace: String!, $name: String!, $pretty: String, $resourceVersion: String, $cluster: String!) {
+  readBuildNamespacedBuildArtifactSourceStatus(
+    namespace: $namespace
+    name: $name
+    pretty: $pretty
+    resourceVersion: $resourceVersion
+    cluster: $cluster
+  ) {
+    apiVersion
+    kind
+    metadata {
+      annotations
+      creationTimestamp
+      deletionGracePeriodSeconds
+      deletionTimestamp
+      finalizers
+      generateName
+      generation
+      labels
+      managedFields {
+        apiVersion
+        fieldsType
+        fieldsV1
+        manager
+        operation
+        subresource
+        time
+      }
+      name
+      namespace
+      ownerReferences {
+        apiVersion
+        blockOwnerDeletion
+        controller
+        kind
+        name
+        uid
+      }
+      resourceVersion
+      selfLink
+      uid
+    }
+    spec {
+      harbor {
+        project
+        projectId
+        repository
+      }
+      projectRef {
+        name
+        uid
+      }
+      workspaceUid
+    }
+    status {
+      kopf
+      lastScanTime
+      observedRequest
+      phase
+      skipped {
+        digest
+        reason
+      }
+    }
+  }
+}

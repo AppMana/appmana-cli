@@ -1,0 +1,7 @@
+query getBuilds($creativeId: BigInt!) {
+  allBuilds(condition: { creativeId: $creativeId }, orderBy: [ID_DESC]) {
+    nodes {
+      ...build
+    }
+  }
+}

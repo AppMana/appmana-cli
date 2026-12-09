@@ -1,0 +1,9 @@
+fragment storageSettings on StorageSetting {
+  id
+  unlimited
+  max
+  storageType
+  storageByStorageType {
+    ...storageType
+  }
+}

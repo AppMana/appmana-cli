@@ -1,0 +1,5 @@
+subscription subscribeBuildRequest($cluster: String!, $namespace: String!, $name: String!) {
+  subscribeReadBuildNamespacedBuildRequest(cluster: $cluster, namespace: $namespace, name: $name) {
+    ...buildRequest
+  }
+}

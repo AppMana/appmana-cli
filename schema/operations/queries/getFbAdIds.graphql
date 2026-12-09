@@ -1,0 +1,10 @@
+query getFbAdIds($access_token: String!, $account: String!, $after: String, $limit: Int) {
+  fbAds(access_token: $access_token, account: $account, after: $after, limit: $limit) {
+    data {
+      id
+    }
+    paging {
+      ...fbPaging
+    }
+  }
+}

@@ -1,0 +1,8 @@
+query getNamespace($cluster: String!, $namespace: String!) {
+  readCoreV1Namespace(cluster: $cluster, name: $namespace) {
+    metadata {
+      uid
+      name
+    }
+  }
+}

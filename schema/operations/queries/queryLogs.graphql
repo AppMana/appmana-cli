@@ -1,0 +1,7 @@
+query queryLogs($query: String!, $start: String!, $end: String!, $limit: Int) {
+  queryLogs(query: $query, start: $start, end: $end, limit: $limit) {
+    timestamp
+    line
+    labels { name value }
+  }
+}

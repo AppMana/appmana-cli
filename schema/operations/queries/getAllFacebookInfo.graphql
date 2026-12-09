@@ -1,0 +1,12 @@
+query getAllFacebookInfo($filter: FacebookInfoFilter) {
+  allFacebookInfos(filter: $filter) {
+    nodes {
+      ...facebookInfo
+      userEntityByUserId {
+        username
+        firstName
+        lastName
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+query getBuild($buildId: BigInt!) {
+  buildById(id: $buildId) {
+    ...build
+  }
+}

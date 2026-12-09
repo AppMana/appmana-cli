@@ -1,0 +1,9 @@
+query getNamespaces($cluster: String!) {
+  listCoreV1Namespace(cluster: $cluster) {
+    items {
+      metadata {
+        name
+      }
+    }
+  }
+}

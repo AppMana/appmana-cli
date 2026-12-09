@@ -1,0 +1,15 @@
+query getFbSpecificAdsData($access_token: String!, $account: String!, $adSetFiltering: [FbFilter!], $campaignFiltering: [FbFilter!]) {
+  fbAdAccount(access_token: $access_token, account: $account) {
+    ...fbAdAccount
+    adsets(filtering: $adSetFiltering) {
+      data {
+        ...fbAdSet
+      }
+    }
+    campaigns(filtering: $campaignFiltering) {
+      data {
+        ...fbCampaign
+      }
+    }
+  }
+}

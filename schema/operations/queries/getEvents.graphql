@@ -1,0 +1,7 @@
+query getEvents($cluster: String!, $namespace: String!, $fieldSelector: String!) {
+  listCoreV1NamespacedEvent(cluster: $cluster, namespace: $namespace, fieldSelector: $fieldSelector) {
+    items {
+      ...event
+    }
+  }
+}

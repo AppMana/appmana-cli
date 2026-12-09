@@ -1,0 +1,15 @@
+query getStorageRecords($projectId: BigInt!) {
+  projectById(id: $projectId) {
+    id
+    creativesByProjectId {
+      nodes {
+        id
+        storageRecordsByCreativeId {
+          nodes {
+            ...storageRecord
+          }
+        }
+      }
+    }
+  }
+}

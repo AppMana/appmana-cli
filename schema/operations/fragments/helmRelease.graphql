@@ -1,0 +1,27 @@
+fragment helmRelease on HelmV2HelmRelease {
+  metadata {
+    name
+    namespace
+    uid
+    annotations
+    labels
+  }
+  spec {
+    chart {
+      spec {
+        chart
+      }
+    }
+    values
+    interval
+    targetNamespace
+  }
+  status {
+    conditions {
+      status
+      message
+      lastTransitionTime
+      reason
+    }
+  }
+}

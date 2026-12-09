@@ -1,0 +1,5 @@
+query getStreamingSettings($projectId: BigInt!) {
+  projectById(id: $projectId) {
+    ...streamingSettings
+  }
+}

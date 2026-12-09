@@ -1,0 +1,7 @@
+query getAllDeployments($clusters: [String!]!, $namespace: String!) {
+  listAppsV1NamespacedDeploymentMultiCluster(clusters: $clusters, namespace: $namespace) {
+    items {
+      ...deployment
+    }
+  }
+}

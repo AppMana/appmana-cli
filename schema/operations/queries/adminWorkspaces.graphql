@@ -1,0 +1,18 @@
+fragment workspaceQuota on WorkspaceEntitlement {
+  metadata { name namespace uid resourceVersion }
+  spec {
+    executionClassRef { name }
+    limits { maxProjects maxDeployments maxConcurrentBuilds resources { cpu memory gpuCount gpuMemoryMiB gpuMemoryGiB } }
+    overrides { executionClassRef { name } maxProjects maxDeployments maxConcurrentBuilds resources { cpu memory gpuCount gpuMemoryMiB gpuMemoryGiB } }
+  }
+}
+query adminWorkspaces($cluster: String!) {
+  listBuildWorkspaceClaimForAllNamespaces(cluster: $cluster) {
+    items { metadata { name namespace uid } spec { displayName principal executionClassRef { name } } status { phase namespaces { control build runtime } } }
+  }
+  listBuildWorkspaceEntitlementForAllNamespaces(cluster: $cluster) { items { ...workspaceQuota } }
+  listBuildExecutionClass(cluster: $cluster) { items { metadata { name } spec { displayName } } }
+}
+mutation updateWorkspaceQuota($cluster: String!, $namespace: String!, $input: JSON!) {
+  patchBuildNamespacedWorkspaceEntitlement(cluster: $cluster, namespace: $namespace, name: "default", input: $input) { ...workspaceQuota }
+}

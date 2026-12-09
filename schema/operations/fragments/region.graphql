@@ -1,0 +1,7 @@
+fragment region on Region {
+  id
+  awsName
+  displayName
+  latitude
+  longitude
+}

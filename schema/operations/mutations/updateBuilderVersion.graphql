@@ -1,0 +1,5 @@
+mutation updateBuilderVersion($cluster: String!, $name: String!, $mergePatch: JSON!) {
+  patchNamespacedBuilderVersion(cluster: $cluster, namespace: "appmana", name: $name, input: $mergePatch) {
+    ...builderVersion
+  }
+}

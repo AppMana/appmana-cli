@@ -1,0 +1,5 @@
+mutation createArtifactAlias($cluster: String!, $namespace: String!, $input: ArtifactAliasInput!) {
+  createBuildNamespacedArtifactAlias(cluster: $cluster, namespace: $namespace, input: $input) {
+    ...artifactAlias
+  }
+}

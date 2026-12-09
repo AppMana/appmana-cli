@@ -1,0 +1,144 @@
+query cliListBuildExecutionClass($pretty: String, $allowWatchBookmarks: Boolean, $continue: String, $fieldSelector: String, $labelSelector: String, $limit: Int, $resourceVersion: String, $resourceVersionMatch: String, $sendInitialEvents: Boolean, $shardSelector: String, $timeoutSeconds: Int, $watch: Boolean, $cluster: String!) {
+  listBuildExecutionClass(
+    pretty: $pretty
+    allowWatchBookmarks: $allowWatchBookmarks
+    continue: $continue
+    fieldSelector: $fieldSelector
+    labelSelector: $labelSelector
+    limit: $limit
+    resourceVersion: $resourceVersion
+    resourceVersionMatch: $resourceVersionMatch
+    sendInitialEvents: $sendInitialEvents
+    shardSelector: $shardSelector
+    timeoutSeconds: $timeoutSeconds
+    watch: $watch
+    cluster: $cluster
+  ) {
+    apiVersion
+    items {
+      apiVersion
+      kind
+      metadata {
+        annotations
+        creationTimestamp
+        deletionGracePeriodSeconds
+        deletionTimestamp
+        finalizers
+        generateName
+        generation
+        labels
+        managedFields {
+          apiVersion
+          fieldsType
+          fieldsV1
+          manager
+          operation
+          subresource
+          time
+        }
+        name
+        namespace
+        ownerReferences {
+          apiVersion
+          blockOwnerDeletion
+          controller
+          kind
+          name
+          uid
+        }
+        resourceVersion
+        selfLink
+        uid
+      }
+      spec {
+        allowedBuildTargets
+        allowedClusterTargets
+        charts {
+          build {
+            name
+            version
+          }
+          streaming {
+            name
+            version
+          }
+        }
+        defaultResources {
+          cpu
+          gpuCount
+          gpuMemoryGiB
+          gpuMemoryMiB
+          memory
+        }
+        displayName
+        isolation {
+          networkPolicyProfile
+          runtimeClassName
+        }
+        maxConcurrentBuilds
+        maxDeployments
+        maxProjects
+        maximumResources {
+          cpu
+          gpuCount
+          gpuMemoryGiB
+          gpuMemoryMiB
+          memory
+        }
+        namespaceQuotaOverrides {
+          build {
+            cpu
+            gpuCount
+            memory
+          }
+          control {
+            cpu
+            gpuCount
+            memory
+          }
+          runtime {
+            cpu
+            gpuCount
+            memory
+          }
+        }
+        runtimeAppSettings
+        sessionVideoRecording
+        storage {
+          buildClass
+          runtimeClass
+        }
+        agentWorkspace {
+          enabled
+          groups
+          maxSandboxes
+          storage
+        }
+      }
+      status {
+        available
+        conditions {
+          lastTransitionTime
+          message
+          observedGeneration
+          reason
+          status
+          type
+        }
+        kopf
+        observedGeneration
+        phase
+      }
+    }
+    kind
+    metadata {
+      continue
+      remainingItemCount
+      resourceVersion
+      selfLink
+      shardInfo {
+        selector
+      }
+    }
+  }
+}

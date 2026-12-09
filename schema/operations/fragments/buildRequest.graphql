@@ -1,0 +1,44 @@
+fragment buildRequest on BuildRequest {
+  apiVersion
+  kind
+  metadata {
+    name
+    namespace
+    uid
+    creationTimestamp
+    generation
+    resourceVersion
+  }
+  spec {
+    projectRef {
+      name
+    }
+    revision
+    targets {
+      linux
+      windows
+      webgl
+    }
+    reason
+  }
+  status {
+    pipelineRuns {
+      name
+      namespace
+    }
+    phase
+    startedAt
+    completedAt
+    artifactRefs {
+      name
+    }
+    conditions {
+      type
+      status
+      reason
+      message
+      lastTransitionTime
+      observedGeneration
+    }
+  }
+}

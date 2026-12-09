@@ -1,0 +1,5 @@
+fragment customUrl on CustomUrl {
+  owner
+  artifactId
+  path
+}

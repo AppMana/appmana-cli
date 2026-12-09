@@ -1,0 +1,144 @@
+query cliListBuildNamespacedWorkspaceEntitlement($namespace: String!, $pretty: String, $allowWatchBookmarks: Boolean, $continue: String, $fieldSelector: String, $labelSelector: String, $limit: Int, $resourceVersion: String, $resourceVersionMatch: String, $sendInitialEvents: Boolean, $shardSelector: String, $timeoutSeconds: Int, $watch: Boolean, $cluster: String!) {
+  listBuildNamespacedWorkspaceEntitlement(
+    namespace: $namespace
+    pretty: $pretty
+    allowWatchBookmarks: $allowWatchBookmarks
+    continue: $continue
+    fieldSelector: $fieldSelector
+    labelSelector: $labelSelector
+    limit: $limit
+    resourceVersion: $resourceVersion
+    resourceVersionMatch: $resourceVersionMatch
+    sendInitialEvents: $sendInitialEvents
+    shardSelector: $shardSelector
+    timeoutSeconds: $timeoutSeconds
+    watch: $watch
+    cluster: $cluster
+  ) {
+    apiVersion
+    items {
+      apiVersion
+      kind
+      metadata {
+        annotations
+        creationTimestamp
+        deletionGracePeriodSeconds
+        deletionTimestamp
+        finalizers
+        generateName
+        generation
+        labels
+        managedFields {
+          apiVersion
+          fieldsType
+          fieldsV1
+          manager
+          operation
+          subresource
+          time
+        }
+        name
+        namespace
+        ownerReferences {
+          apiVersion
+          blockOwnerDeletion
+          controller
+          kind
+          name
+          uid
+        }
+        resourceVersion
+        selfLink
+        uid
+      }
+      spec {
+        allowedBuildTargets
+        allowedClusterTargets
+        executionClassRef {
+          name
+        }
+        limits {
+          agentWorkspace {
+            enabled
+            groups
+            maxSandboxes
+            storage
+          }
+          maxConcurrentBuilds
+          maxDeployments
+          maxProjects
+          resources {
+            cpu
+            gpuCount
+            gpuMemoryGiB
+            gpuMemoryMiB
+            memory
+          }
+          runtimeAppSettings
+          sessionVideoRecording
+        }
+        overrides {
+          agentWorkspace {
+            enabled
+            groups
+            maxSandboxes
+            storage
+          }
+          executionClassRef {
+            name
+          }
+          maxConcurrentBuilds
+          maxDeployments
+          maxProjects
+          resources {
+            cpu
+            gpuCount
+            gpuMemoryGiB
+            gpuMemoryMiB
+            memory
+          }
+          runtimeAppSettings
+          sessionVideoRecording
+        }
+        playerOriginRef {
+          name
+          uid
+        }
+        runtimeAppSettings
+        scriptExecution {
+          reviewRef {
+            name
+            uid
+          }
+          trusted
+          workspaceUid
+        }
+        sessionVideoRecording
+      }
+      status {
+        conditions {
+          lastTransitionTime
+          message
+          observedGeneration
+          reason
+          status
+          type
+        }
+        enforced
+        kopf
+        observedGeneration
+        phase
+      }
+    }
+    kind
+    metadata {
+      continue
+      remainingItemCount
+      resourceVersion
+      selfLink
+      shardInfo {
+        selector
+      }
+    }
+  }
+}

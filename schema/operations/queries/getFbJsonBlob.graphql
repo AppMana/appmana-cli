@@ -1,0 +1,7 @@
+query getFbJsonBlob($id: String!) {
+  fbJsonBlobById(id: $id) {
+    id
+    name
+    json
+  }
+}

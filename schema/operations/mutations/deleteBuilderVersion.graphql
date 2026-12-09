@@ -1,0 +1,6 @@
+mutation deleteBuilderVersion($name: String!, $cluster: String!) {
+  deleteNamespacedBuilderVersion(cluster: $cluster, namespace: "appmana", name: $name) {
+    message
+    status
+  }
+}

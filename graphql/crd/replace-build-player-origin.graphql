@@ -1,0 +1,52 @@
+mutation cliReplaceBuildPlayerOrigin($name: String!, $pretty: String, $dryRun: String, $fieldManager: String, $fieldValidation: String, $input: PlayerOriginInput!, $cluster: String!) {
+  replaceBuildPlayerOrigin(
+    name: $name
+    pretty: $pretty
+    dryRun: $dryRun
+    fieldManager: $fieldManager
+    fieldValidation: $fieldValidation
+    input: $input
+    cluster: $cluster
+  ) {
+    apiVersion
+    kind
+    metadata {
+      annotations
+      creationTimestamp
+      deletionGracePeriodSeconds
+      deletionTimestamp
+      finalizers
+      generateName
+      generation
+      labels
+      managedFields {
+        apiVersion
+        fieldsType
+        fieldsV1
+        manager
+        operation
+        subresource
+        time
+      }
+      name
+      namespace
+      ownerReferences {
+        apiVersion
+        blockOwnerDeletion
+        controller
+        kind
+        name
+        uid
+      }
+      resourceVersion
+      selfLink
+      uid
+    }
+    spec {
+      workspaceRef {
+        name
+        uid
+      }
+    }
+  }
+}

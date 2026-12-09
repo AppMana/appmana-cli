@@ -1,0 +1,125 @@
+query cliListBuildNamespacedBuildArtifact($namespace: String!, $pretty: String, $allowWatchBookmarks: Boolean, $continue: String, $fieldSelector: String, $labelSelector: String, $limit: Int, $resourceVersion: String, $resourceVersionMatch: String, $sendInitialEvents: Boolean, $shardSelector: String, $timeoutSeconds: Int, $watch: Boolean, $cluster: String!) {
+  listBuildNamespacedBuildArtifact(
+    namespace: $namespace
+    pretty: $pretty
+    allowWatchBookmarks: $allowWatchBookmarks
+    continue: $continue
+    fieldSelector: $fieldSelector
+    labelSelector: $labelSelector
+    limit: $limit
+    resourceVersion: $resourceVersion
+    resourceVersionMatch: $resourceVersionMatch
+    sendInitialEvents: $sendInitialEvents
+    shardSelector: $shardSelector
+    timeoutSeconds: $timeoutSeconds
+    watch: $watch
+    cluster: $cluster
+  ) {
+    apiVersion
+    items {
+      apiVersion
+      kind
+      metadata {
+        annotations
+        creationTimestamp
+        deletionGracePeriodSeconds
+        deletionTimestamp
+        finalizers
+        generateName
+        generation
+        labels
+        managedFields {
+          apiVersion
+          fieldsType
+          fieldsV1
+          manager
+          operation
+          subresource
+          time
+        }
+        name
+        namespace
+        ownerReferences {
+          apiVersion
+          blockOwnerDeletion
+          controller
+          kind
+          name
+          uid
+        }
+        resourceVersion
+        selfLink
+        uid
+      }
+      spec {
+        capabilities
+        catalog {
+          metadataDigests
+          sourceRef {
+            name
+            uid
+          }
+        }
+        createdAt
+        delivery {
+          entrypoint
+          kind
+        }
+        oci {
+          digest
+          repository
+        }
+        platformDescriptors {
+          architecture
+          os
+          osVersion
+          variant
+        }
+        platforms
+        plugins
+        projectRef {
+          name
+          namespace
+          uid
+        }
+        revision
+        runtimeContract
+        unityVersion
+        webgl {
+          digest
+          oci {
+            digest
+            repository
+          }
+          url
+        }
+      }
+      status {
+        catalogAvailable
+        conditions {
+          lastTransitionTime
+          message
+          observedGeneration
+          reason
+          status
+          type
+        }
+        kopf
+        observedGeneration
+        phase
+        ready
+        verifiedPlatforms
+      }
+    }
+    kind
+    metadata {
+      continue
+      remainingItemCount
+      resourceVersion
+      selfLink
+      shardInfo {
+        selector
+      }
+    }
+  }
+}

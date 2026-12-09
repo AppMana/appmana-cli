@@ -1,0 +1,5 @@
+query getGitRepository($cluster: String!, $namespace: String!, $name: String!) {
+  readSourceV1NamespacedGitRepository(cluster: $cluster, namespace: $namespace, name: $name) {
+    ...gitRepo
+  }
+}

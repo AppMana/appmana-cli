@@ -1,0 +1,7 @@
+query getArtifactAliases($cluster: String!, $namespace: String!) {
+  listBuildNamespacedArtifactAlias(cluster: $cluster, namespace: $namespace) {
+    items {
+      ...artifactAlias
+    }
+  }
+}

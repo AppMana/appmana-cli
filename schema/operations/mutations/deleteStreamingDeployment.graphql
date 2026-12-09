@@ -1,0 +1,6 @@
+mutation deleteStreamingDeployment($cluster: String!, $namespace: String!, $name: String!) {
+  deleteBuildNamespacedStreamingDeployment(cluster: $cluster, namespace: $namespace, name: $name) {
+    status
+    message
+  }
+}

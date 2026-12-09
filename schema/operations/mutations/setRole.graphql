@@ -1,0 +1,11 @@
+mutation setRole($userId: String!, $projectId: BigInt!, $roleId: BigInt!) {
+  updateProjectMembershipByUserIdAndProjectId(
+    input: { projectId: $projectId, userId: $userId, projectMembershipPatch: { roleId: $roleId } }
+  ) {
+    query {
+      projectMembershipByUserIdAndProjectId(userId: $userId, projectId: $projectId) {
+        ...membership
+      }
+    }
+  }
+}

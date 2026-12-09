@@ -1,0 +1,23 @@
+fragment accountClaim on WorkspaceClaim {
+  metadata { name namespace uid generation resourceVersion creationTimestamp deletionTimestamp }
+  spec { principal displayName requester { __typename } }
+  status {
+    phase
+    requester { email emailVerified accountCreatedAt }
+    namespaces { control }
+    conditions { type status reason message lastTransitionTime }
+    moderation { decisions { outcome reviewer reason observedGeneration } }
+  }
+}
+query accountClaims($cluster: String!) {
+  listBuildWorkspaceClaimForAllNamespaces(cluster: $cluster) { items { ...accountClaim } }
+}
+query accountClaim($cluster: String!, $namespace: String!, $name: String!) {
+  readBuildNamespacedWorkspaceClaim(cluster: $cluster, namespace: $namespace, name: $name) { ...accountClaim }
+}
+mutation requestAccountAccess($cluster: String!, $namespace: String!, $input: WorkspaceClaimInput!) {
+  createBuildNamespacedWorkspaceClaim(cluster: $cluster, namespace: $namespace, input: $input) { ...accountClaim }
+}
+mutation decideAccountClaim($cluster: String!, $namespace: String!, $name: String!, $input: JSON!) {
+  patchBuildNamespacedWorkspaceClaimStatus(cluster: $cluster, namespace: $namespace, name: $name, input: $input) { ...accountClaim }
+}

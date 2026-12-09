@@ -1,0 +1,5 @@
+query getCreativeHeader($creativeId: BigInt!) {
+  creativeById(id: $creativeId) {
+    ...creativeHeader
+  }
+}

@@ -1,0 +1,9 @@
+mutation createFacebookInfo($userId: String!, $accessToken: String, $adsAccountId: String) {
+  createFacebookInfo(input: {facebookInfo: {userId: $userId, accessToken: $accessToken, adsAccountId: $adsAccountId}}) {
+    facebookInfo {
+      id
+      adsAccountId
+      accessToken
+    }
+  }
+}

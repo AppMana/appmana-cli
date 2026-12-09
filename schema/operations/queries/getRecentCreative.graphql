@@ -1,0 +1,8 @@
+query getRecentCreative($projectId: BigInt!) {
+  projectById(id: $projectId) {
+    id
+    recentCreative {
+      ...creative
+    }
+  }
+}

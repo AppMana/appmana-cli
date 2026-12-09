@@ -1,0 +1,7 @@
+query getAllCustomUrls($owner: String!) {
+  allCustomUrls(condition: {owner: $owner}) {
+    nodes {
+      ...customUrl
+    }
+  }
+}

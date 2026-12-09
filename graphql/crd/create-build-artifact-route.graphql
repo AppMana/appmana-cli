@@ -1,0 +1,86 @@
+mutation cliCreateBuildArtifactRoute($pretty: String, $dryRun: String, $fieldManager: String, $fieldValidation: String, $input: ArtifactRouteInput!, $cluster: String!) {
+  createBuildArtifactRoute(
+    pretty: $pretty
+    dryRun: $dryRun
+    fieldManager: $fieldManager
+    fieldValidation: $fieldValidation
+    input: $input
+    cluster: $cluster
+  ) {
+    apiVersion
+    kind
+    metadata {
+      annotations
+      creationTimestamp
+      deletionGracePeriodSeconds
+      deletionTimestamp
+      finalizers
+      generateName
+      generation
+      labels
+      managedFields {
+        apiVersion
+        fieldsType
+        fieldsV1
+        manager
+        operation
+        subresource
+        time
+      }
+      name
+      namespace
+      ownerReferences {
+        apiVersion
+        blockOwnerDeletion
+        controller
+        kind
+        name
+        uid
+      }
+      resourceVersion
+      selfLink
+      uid
+    }
+    spec {
+      alias
+      artifactId
+      path
+      presentation {
+        analytics {
+          metaPixelIds
+          tiktokPixelIds
+        }
+        fallbackUrl
+        forcePortrait
+        metadata
+        playerMaxWidth
+      }
+      targetRef {
+        kind
+        name
+        namespace
+        uid
+      }
+      url
+    }
+    status {
+      active
+      conditions {
+        lastTransitionTime
+        message
+        observedGeneration
+        reason
+        status
+        type
+      }
+      kopf
+      observedGeneration
+      phase
+      resolvedArtifactRef {
+        name
+        namespace
+        uid
+      }
+    }
+  }
+}

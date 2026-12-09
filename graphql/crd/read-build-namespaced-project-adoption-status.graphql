@@ -1,0 +1,103 @@
+query cliReadBuildNamespacedProjectAdoptionStatus($namespace: String!, $name: String!, $pretty: String, $resourceVersion: String, $cluster: String!) {
+  readBuildNamespacedProjectAdoptionStatus(
+    namespace: $namespace
+    name: $name
+    pretty: $pretty
+    resourceVersion: $resourceVersion
+    cluster: $cluster
+  ) {
+    apiVersion
+    kind
+    metadata {
+      annotations
+      creationTimestamp
+      deletionGracePeriodSeconds
+      deletionTimestamp
+      finalizers
+      generateName
+      generation
+      labels
+      managedFields {
+        apiVersion
+        fieldsType
+        fieldsV1
+        manager
+        operation
+        subresource
+        time
+      }
+      name
+      namespace
+      ownerReferences {
+        apiVersion
+        blockOwnerDeletion
+        controller
+        kind
+        name
+        uid
+      }
+      resourceVersion
+      selfLink
+      uid
+    }
+    spec {
+      artifactIdentity {
+        candidateArtifactId
+        legacyArtifactId
+      }
+      candidateRef {
+        name
+        namespace
+        uid
+      }
+      canonicalPaths
+      contracts {
+        build
+        runtime
+      }
+      legacyRef {
+        buildRelease {
+          cluster
+          generation
+          name
+          namespace
+          resourceVersion
+          specSha256
+          uid
+        }
+        namespace
+        project
+        runtimeReleases {
+          cluster
+          generation
+          name
+          namespace
+          resourceVersion
+          specSha256
+          uid
+        }
+      }
+    }
+    status {
+      candidateArtifactRef {
+        name
+        uid
+      }
+      conditions {
+        lastTransitionTime
+        message
+        observedGeneration
+        reason
+        status
+        type
+      }
+      failureMessage
+      kopf
+      lastPromotionTime
+      observedGeneration
+      phase
+      promotionReportHash
+      routeTarget
+    }
+  }
+}

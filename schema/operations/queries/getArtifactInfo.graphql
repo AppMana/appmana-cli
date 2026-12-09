@@ -1,0 +1,5 @@
+query getArtifactInfo($artifactId: String!) {
+  artifactInfoByArtifactId(artifactId: $artifactId) {
+    ...artifactInfo
+  }
+}

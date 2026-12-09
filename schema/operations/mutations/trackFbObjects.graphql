@@ -1,0 +1,5 @@
+mutation trackNewFbObjects($account: String!, $owner: String!, $type: FbObjectType, $ids: [String!]!) {
+  trackNewObjects(input: {account: $account, ownerId: $owner, objectType: $type, ids: $ids}) {
+    integer
+  }
+}

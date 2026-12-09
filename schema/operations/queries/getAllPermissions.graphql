@@ -1,0 +1,9 @@
+query getAllPermissions($projectId: BigInt!) {
+  getAllPermissionsForProject(idProject: $projectId) {
+    nodes {
+      id
+      permission
+      has
+    }
+  }
+}

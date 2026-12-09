@@ -1,0 +1,5 @@
+mutation updateLease($cluster: String!, $namespace: String!, $name: String!, $patch: JSON!) {
+  patchCoordinationV1NamespacedLease(cluster: $cluster, namespace: $namespace, name: $name, input: $patch) {
+    ...lease
+  }
+}

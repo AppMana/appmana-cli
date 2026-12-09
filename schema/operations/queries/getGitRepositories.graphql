@@ -1,0 +1,7 @@
+query getGitRepositories($cluster: String!, $namespace: String!) {
+  listSourceV1NamespacedGitRepository(cluster: $cluster, namespace: $namespace) {
+    items {
+      ...gitRepo
+    }
+  }
+}

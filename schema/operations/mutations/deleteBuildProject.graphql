@@ -1,0 +1,6 @@
+mutation deleteBuildProject($cluster: String!, $namespace: String!, $name: String!) {
+  deleteBuildNamespacedBuildProject(cluster: $cluster, namespace: $namespace, name: $name) {
+    status
+    message
+  }
+}

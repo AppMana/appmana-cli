@@ -1,0 +1,15 @@
+mutation deleteRole($roleId: BigInt!, $projectId: BigInt!) {
+  deleteRoleById(input: { id: $roleId }) {
+    clientMutationId
+    query {
+      projectById(id: $projectId) {
+        id
+        rolesByProjectId {
+          nodes {
+            ...roleSettings
+          }
+        }
+      }
+    }
+  }
+}

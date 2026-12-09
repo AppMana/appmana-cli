@@ -1,0 +1,6 @@
+fragment buildMessage on BuildMessage {
+  id
+  title
+  message
+  type
+}

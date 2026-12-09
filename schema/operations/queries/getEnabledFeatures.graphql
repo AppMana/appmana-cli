@@ -1,0 +1,11 @@
+query getEnabledFeatures($creativeId: BigInt!) {
+  creativeById(id: $creativeId) {
+    id
+    enabledFeaturesByCreativeId {
+      nodes {
+        id
+        feature
+      }
+    }
+  }
+}

@@ -1,0 +1,3 @@
+query hasPermission($projectId: BigInt!, $permission: Permission!) {
+  hasPermissionForProject(idProject: $projectId, perm: $permission)
+}

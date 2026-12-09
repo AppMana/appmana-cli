@@ -1,0 +1,8 @@
+mutation cancelPipelineRun($cluster: String!, $namespace: String!, $name: String!, $input: JSON!) {
+  patchTektonDevV1NamespacedPipelineRun(cluster: $cluster, namespace: $namespace, name: $name, input: $input) {
+    metadata {
+      name
+      uid
+    }
+  }
+}

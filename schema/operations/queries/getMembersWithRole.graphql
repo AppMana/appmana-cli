@@ -1,0 +1,14 @@
+query getMembersWithRole($roleId: BigInt!) {
+  roleById(id: $roleId) {
+    id
+    projectMembershipsByRoleId {
+      nodes {
+        id
+        userEntityByUserId {
+          id
+          username
+        }
+      }
+    }
+  }
+}

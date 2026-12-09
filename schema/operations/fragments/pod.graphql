@@ -1,0 +1,61 @@
+fragment pod on CoreV1Pod {
+  apiVersion
+  kind
+  metadata {
+    name
+    namespace
+    uid
+    deletionTimestamp
+    creationTimestamp
+    annotations
+    labels
+  }
+  status {
+    conditions {
+      status
+      message
+      lastTransitionTime
+      reason
+      type
+    }
+    phase
+    startTime
+    containerStatuses {
+      image
+      name
+      restartCount
+      ready
+      state {
+        waiting {
+          reason
+          message
+        }
+        running {
+          startedAt
+        }
+        terminated {
+          reason
+          message
+          exitCode
+        }
+      }
+    }
+  }
+  spec {
+    containers {
+      name
+      image
+      env {
+        name
+        value
+      }
+    }
+    volumes {
+      name
+      image {
+        reference
+      }
+    }
+    nodeName
+  }
+}

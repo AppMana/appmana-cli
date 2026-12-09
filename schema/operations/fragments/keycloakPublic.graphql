@@ -1,0 +1,9 @@
+fragment keycloakPublic on KeycloakPublic {
+  id
+  username
+  firstName
+  lastName
+  profilePic {
+    ...profilePicture
+  }
+}

@@ -1,0 +1,5 @@
+mutation createLease($cluster: String!, $namespace: String!, $lease: CoordinationV1LeaseInput!) {
+  createCoordinationV1NamespacedLease(cluster: $cluster, namespace: $namespace, input: $lease) {
+    ...lease
+  }
+}

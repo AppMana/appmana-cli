@@ -1,0 +1,43 @@
+mutation buildResourceAccess($cluster: String!, $input: AuthorizationV1SelfSubjectAccessReviewInput!) {
+  createAuthorizationV1SelfSubjectAccessReview(cluster: $cluster, input: $input) {
+    status { allowed denied reason }
+  }
+}
+
+mutation createBuildProject($cluster: String!, $namespace: String!, $input: BuildProjectInput!) {
+  createBuildNamespacedBuildProject(cluster: $cluster, namespace: $namespace, input: $input) {
+    metadata { name namespace uid }
+  }
+}
+
+mutation createSourceCredentialBinding($cluster: String!, $namespace: String!, $input: SourceCredentialBindingInput!) {
+  createBuildNamespacedSourceCredentialBinding(cluster: $cluster, namespace: $namespace, input: $input) {
+    metadata { name namespace uid }
+  }
+}
+
+mutation createStreamingDeployment($cluster: String!, $namespace: String!, $input: StreamingDeploymentInput!) {
+  createBuildNamespacedStreamingDeployment(cluster: $cluster, namespace: $namespace, input: $input) {
+    metadata { name namespace uid }
+  }
+}
+
+mutation createBuildRequest($cluster: String!, $namespace: String!, $input: BuildRequestInput!) {
+  createBuildNamespacedBuildRequest(cluster: $cluster, namespace: $namespace, input: $input) {
+    ...buildRequest
+  }
+}
+
+mutation patchStreamingDeployment($cluster: String!, $namespace: String!, $name: String!, $mergePatch: JSON!) {
+  patchBuildNamespacedStreamingDeployment(cluster: $cluster, namespace: $namespace, name: $name, input: $mergePatch) {
+    metadata { name namespace uid resourceVersion }
+  }
+}
+
+mutation createBuildProjectResources($cluster: String!, $buildProject: JSON!, $streamingDeployment: JSON!, $sourceCredentialBinding: JSON) {
+  buildToStreamCreateProjectResources(cluster: $cluster, buildProject: $buildProject, streamingDeployment: $streamingDeployment, sourceCredentialBinding: $sourceCredentialBinding)
+}
+
+mutation submitBuild($cluster: String!, $namespace: String!, $project: String!, $revision: String!, $windows: Boolean, $linux: Boolean, $webgl: Boolean) {
+  buildToStreamSubmitBuild(cluster: $cluster, namespace: $namespace, project: $project, revision: $revision, windows: $windows, linux: $linux, webgl: $webgl)
+}

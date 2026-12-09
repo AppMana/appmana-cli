@@ -1,0 +1,3 @@
+query canRemoveMember($userId: String!, $projectId: BigInt!) {
+  canRemoveMember(removee: $userId, idProject: $projectId)
+}

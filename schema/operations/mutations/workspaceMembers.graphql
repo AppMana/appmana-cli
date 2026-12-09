@@ -1,0 +1,3 @@
+query getWorkspaceMemberIdentity($userId: String!) {
+  keycloakPublicById(userId: $userId) { ...keycloakPublic }
+}

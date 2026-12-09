@@ -1,0 +1,5 @@
+query getFacebookSettings($creativeId: BigInt!) {
+  creativeById(id: $creativeId) {
+    ...facebookSettings
+  }
+}

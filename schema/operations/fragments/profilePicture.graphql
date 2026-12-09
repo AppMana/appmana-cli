@@ -1,0 +1,8 @@
+fragment profilePicture on ProfilePicture {
+  id
+  userId
+  url
+  offsetX
+  offsetY
+  zoom
+}

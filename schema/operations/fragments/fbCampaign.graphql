@@ -1,0 +1,12 @@
+fragment fbCampaign on FbCampaign {
+  account_id
+  name
+  id
+  budget_remaining
+  daily_budget
+  start_time
+  stop_time
+  lifetime_budget
+  status
+  effective_status
+}

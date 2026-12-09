@@ -1,0 +1,21 @@
+query moderationRequests($cluster: String!, $namespace: String!) {
+  listBuildNamespacedModerationRequest(cluster: $cluster, namespace: $namespace) { items { ...moderationRequest } }
+  readBuildNamespacedWorkspaceEntitlement(cluster: $cluster, namespace: $namespace, name: "default") { spec { sessionVideoRecording runtimeAppSettings limits { sessionVideoRecording runtimeAppSettings resources { cpu memory gpuCount gpuMemoryMiB gpuMemoryGiB } } overrides { sessionVideoRecording runtimeAppSettings resources { cpu memory gpuCount gpuMemoryMiB gpuMemoryGiB } } scriptExecution { trusted reviewRef { uid name } } } }
+}
+query moderationQueue($cluster: String!) {
+  listBuildModerationRequestForAllNamespaces(cluster: $cluster) { items { ...moderationRequest } }
+}
+query workspaceModerationQueue($cluster: String!, $namespace: String!) {
+  listBuildNamespacedModerationRequest(cluster: $cluster, namespace: $namespace) { items { ...moderationRequest } }
+}
+mutation requestEntitlement($cluster: String!, $namespace: String!, $input: ModerationRequestInput!) {
+  createBuildNamespacedModerationRequest(cluster: $cluster, namespace: $namespace, input: $input) { ...moderationRequest }
+}
+mutation reviewEntitlement($cluster: String!, $namespace: String!, $name: String!, $input: JSON!) {
+  patchBuildNamespacedModerationRequestStatus(cluster: $cluster, namespace: $namespace, name: $name, input: $input) { ...moderationRequest }
+}
+mutation kubernetesIdentity($cluster: String!) {
+  createAuthenticationV1SelfSubjectReview(cluster: $cluster, input: {apiVersion: "authentication.k8s.io/v1", kind: "SelfSubjectReview"}) {
+    status { userInfo { username } }
+  }
+}

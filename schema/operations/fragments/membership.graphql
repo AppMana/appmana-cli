@@ -1,0 +1,15 @@
+fragment membership on ProjectMembership {
+  id
+  joinedAt
+  roleByRoleId {
+    name
+    isAdmin
+  }
+  userId
+  userEntityByUserId {
+    ...userEntity
+    profilePictureByUserId {
+      ...profilePicture
+    }
+  }
+}

@@ -1,0 +1,94 @@
+fragment buildProject on BuildProject {
+  apiVersion
+  kind
+  metadata {
+    name
+    namespace
+    uid
+    labels
+    annotations
+    generation
+    resourceVersion
+  }
+  spec {
+    displayName
+    sessionVideoRecording
+    runtimeAppSettings
+    source {
+      provider
+      revision
+      credentialBindingRef {
+        name
+      }
+      git {
+        repository
+      }
+      plastic {
+        server
+        repository
+      }
+    }
+    unity {
+      version
+      projectPath
+    }
+    targets {
+      linux
+      windows
+      webgl
+    }
+    webgl {
+      graphicsApIs
+      releasePolicy
+      traceSessionInputs
+    }
+    webglPublicationRef {
+      name
+      uid
+    }
+    lfs {
+      enabled
+      unlimited
+    }
+    presentation {
+      forcePortrait
+      playerMaxWidth
+      fallbackUrl
+      analytics {
+        metaPixelIds
+        tiktokPixelIds
+      }
+      metadata
+    }
+  }
+  status {
+    phase
+    sourceRevision
+    resolvedUnityVersion
+    activeBuildRefs {
+      name
+    }
+    latestArtifactRefs {
+      name
+    }
+    webglPublicationRef {
+      name
+      uid
+    }
+    webglLastPromotedOrder
+    lfsAccess {
+      repositoryRef {
+        name
+      }
+      url
+    }
+    conditions {
+      type
+      status
+      reason
+      message
+      lastTransitionTime
+      observedGeneration
+    }
+  }
+}

@@ -1,0 +1,21 @@
+mutation setRoleSettings($roleId: BigInt!, $name: String!, $admin: Boolean!, $permissions: [PermissionUpdateInput!]!) {
+  updateRoleById(input: { id: $roleId, rolePatch: { isAdmin: $admin, name: $name } }) {
+    query {
+      roleById(id: $roleId) {
+        ...role
+      }
+    }
+  }
+  setPermissions(input: { updates: $permissions }) {
+    query {
+      roleById(id: $roleId) {
+        id
+        rolePermissionsByRoleId {
+          nodes {
+            ...rolePermission
+          }
+        }
+      }
+    }
+  }
+}

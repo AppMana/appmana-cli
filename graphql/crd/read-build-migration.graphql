@@ -1,0 +1,90 @@
+query cliReadBuildMigration($name: String!, $pretty: String, $resourceVersion: String, $cluster: String!) {
+  readBuildMigration(
+    name: $name
+    pretty: $pretty
+    resourceVersion: $resourceVersion
+    cluster: $cluster
+  ) {
+    apiVersion
+    kind
+    metadata {
+      annotations
+      creationTimestamp
+      deletionGracePeriodSeconds
+      deletionTimestamp
+      finalizers
+      generateName
+      generation
+      labels
+      managedFields {
+        apiVersion
+        fieldsType
+        fieldsV1
+        manager
+        operation
+        subresource
+        time
+      }
+      name
+      namespace
+      ownerReferences {
+        apiVersion
+        blockOwnerDeletion
+        controller
+        kind
+        name
+        uid
+      }
+      resourceVersion
+      selfLink
+      uid
+    }
+    spec {
+      dataVersion
+      engine
+      migration
+      mode
+      reason
+    }
+    status {
+      completedAt
+      conditions {
+        lastTransitionTime
+        message
+        observedGeneration
+        reason
+        status
+        type
+      }
+      dataVersion
+      description
+      image
+      job
+      kopf
+      ledger {
+        configMap
+        namespace
+      }
+      message
+      observedGeneration
+      phase
+      progress {
+        changed
+        failed
+        processed
+        total
+        unchanged
+      }
+      schemaVersion {
+        from
+        to
+      }
+      scope {
+        group
+        resource
+      }
+      startedAt
+      title
+    }
+  }
+}

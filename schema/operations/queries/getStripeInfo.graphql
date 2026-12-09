@@ -1,0 +1,8 @@
+query getStripeInfo($userId: String!) {
+  stripeInfoByUserId(userId: $userId) {
+    id
+    userId
+    customerId
+    paymentInfoId
+  }
+}

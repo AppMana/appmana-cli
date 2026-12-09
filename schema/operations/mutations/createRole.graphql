@@ -1,0 +1,17 @@
+mutation createRole($projectId: BigInt!) {
+  createRole(input: { role: { projectId: $projectId, name: "New Role", isAdmin: false } }) {
+    role {
+      ...role
+    }
+    query {
+      projectById(id: $projectId) {
+        id
+        rolesByProjectId {
+          nodes {
+            ...roleSettings
+          }
+        }
+      }
+    }
+  }
+}

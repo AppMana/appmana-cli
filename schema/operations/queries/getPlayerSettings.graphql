@@ -1,0 +1,5 @@
+query getPlayerSettings($projectId: BigInt!) {
+  projectById(id: $projectId) {
+    ...playerSettings
+  }
+}

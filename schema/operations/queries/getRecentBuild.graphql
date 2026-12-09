@@ -1,0 +1,8 @@
+query getRecentBuild($creativeId: BigInt!) {
+  creativeById(id: $creativeId) {
+    id
+    recentBuild {
+      ...build
+    }
+  }
+}

@@ -1,0 +1,8 @@
+fragment fbPaging on FbPaging {
+  cursors {
+    before
+    after
+  }
+  next
+  previous
+}

@@ -1,0 +1,35 @@
+mutation replaceUnityDeployment($cluster: String!, $name: String!, $namespace: String!, $values: JSON!, $resourceVersion: String!) {
+  replaceHelmV2NamespacedHelmRelease(cluster: $cluster, name: $name, namespace: $namespace,
+    input: {
+      apiVersion: "helm.toolkit.fluxcd.io/v2"
+      kind: "HelmRelease",
+      metadata: {
+        name: $name,
+        namespace: $namespace,
+        resourceVersion: $resourceVersion
+      },
+      spec: {
+        interval: "1m0s",
+        chart: {
+          spec: {
+            chart: "./charts/unity-deployment",
+            version: "0.1.2",
+            sourceRef: {
+              kind: GitRepository,
+              name: "flux-system",
+              namespace: "flux-system"
+            }
+          }
+        },
+        values: $values
+      }
+    }
+  ) {
+    metadata {
+      resourceVersion
+    }
+    status {
+      lastAttemptedRevision
+    }
+  }
+}

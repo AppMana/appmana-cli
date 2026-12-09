@@ -1,0 +1,10 @@
+query getProjectMembers($projectId: BigInt!) {
+  projectById(id: $projectId) {
+    id
+    projectMembershipsByProjectId {
+      nodes {
+        ...membership
+      }
+    }
+  }
+}

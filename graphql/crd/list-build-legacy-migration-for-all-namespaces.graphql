@@ -1,0 +1,117 @@
+query cliListBuildLegacyMigrationForAllNamespaces($allowWatchBookmarks: Boolean, $continue: String, $fieldSelector: String, $labelSelector: String, $limit: Int, $pretty: String, $resourceVersion: String, $resourceVersionMatch: String, $sendInitialEvents: Boolean, $shardSelector: String, $timeoutSeconds: Int, $watch: Boolean, $cluster: String!) {
+  listBuildLegacyMigrationForAllNamespaces(
+    allowWatchBookmarks: $allowWatchBookmarks
+    continue: $continue
+    fieldSelector: $fieldSelector
+    labelSelector: $labelSelector
+    limit: $limit
+    pretty: $pretty
+    resourceVersion: $resourceVersion
+    resourceVersionMatch: $resourceVersionMatch
+    sendInitialEvents: $sendInitialEvents
+    shardSelector: $shardSelector
+    timeoutSeconds: $timeoutSeconds
+    watch: $watch
+    cluster: $cluster
+  ) {
+    apiVersion
+    items {
+      apiVersion
+      kind
+      metadata {
+        annotations
+        creationTimestamp
+        deletionGracePeriodSeconds
+        deletionTimestamp
+        finalizers
+        generateName
+        generation
+        labels
+        managedFields {
+          apiVersion
+          fieldsType
+          fieldsV1
+          manager
+          operation
+          subresource
+          time
+        }
+        name
+        namespace
+        ownerReferences {
+          apiVersion
+          blockOwnerDeletion
+          controller
+          kind
+          name
+          uid
+        }
+        resourceVersion
+        selfLink
+        uid
+      }
+      spec {
+        artifactRef {
+          name
+        }
+        project
+        runtimeContract
+        snapshot
+        stage
+        targetNamespace
+      }
+      status {
+        activationId
+        adoptionRef {
+          name
+          namespace
+        }
+        artifactRef {
+          digest
+          name
+        }
+        bundleId
+        bundleSha256
+        candidateRef {
+          name
+          namespace
+        }
+        conditions {
+          lastTransitionTime
+          message
+          observedGeneration
+          reason
+          status
+          type
+        }
+        deploymentRef {
+          name
+        }
+        failureMessage
+        failureReason
+        importReport
+        kopf
+        legacyReleases {
+          name
+          uid
+        }
+        observedGeneration
+        observedStage
+        phase
+        runtimeActivationId
+        warnings
+        workspaceNamespace
+      }
+    }
+    kind
+    metadata {
+      continue
+      remainingItemCount
+      resourceVersion
+      selfLink
+      shardInfo {
+        selector
+      }
+    }
+  }
+}

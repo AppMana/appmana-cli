@@ -1,0 +1,10 @@
+fragment fbPixel on FbPixel {
+  id
+  name
+  code
+  owner_ad_account {
+    id
+    name
+    account_id
+  }
+}

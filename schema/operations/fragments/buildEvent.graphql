@@ -1,0 +1,7 @@
+fragment buildEvent on BuildEvent {
+  id
+  startedAt
+  endedAt
+  status
+  message
+}

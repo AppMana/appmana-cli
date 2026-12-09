@@ -1,0 +1,9 @@
+fragment regionStreamingSettings on RegionStreamingSetting {
+  id
+  enabled
+  idleSessions
+  maxSessions
+  regionByRegion {
+    ...region
+  }
+}

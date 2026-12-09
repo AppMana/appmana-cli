@@ -1,0 +1,14 @@
+mutation removeMember($userId: String!, $projectId: BigInt!) {
+  removeMember(input: { idUser: $userId, idProject: $projectId }) {
+    query {
+      projectById(id: $projectId) {
+        id
+        projectMembershipsByProjectId {
+          nodes {
+            ...membership
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+mutation setPaymentMethod($userId: String!, $pmId: String!) {
+  updateStripeInfoByUserId(input: {userId: $userId, stripeInfoPatch: {paymentInfoId: $pmId}}) {
+    stripeInfo {
+      id
+      userId
+      paymentInfoId
+    }
+  }
+}

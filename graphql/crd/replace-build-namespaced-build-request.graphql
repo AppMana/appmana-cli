@@ -1,0 +1,82 @@
+mutation cliReplaceBuildNamespacedBuildRequest($namespace: String!, $name: String!, $pretty: String, $dryRun: String, $fieldManager: String, $fieldValidation: String, $input: BuildRequestInput!, $cluster: String!) {
+  replaceBuildNamespacedBuildRequest(
+    namespace: $namespace
+    name: $name
+    pretty: $pretty
+    dryRun: $dryRun
+    fieldManager: $fieldManager
+    fieldValidation: $fieldValidation
+    input: $input
+    cluster: $cluster
+  ) {
+    apiVersion
+    kind
+    metadata {
+      annotations
+      creationTimestamp
+      deletionGracePeriodSeconds
+      deletionTimestamp
+      finalizers
+      generateName
+      generation
+      labels
+      managedFields {
+        apiVersion
+        fieldsType
+        fieldsV1
+        manager
+        operation
+        subresource
+        time
+      }
+      name
+      namespace
+      ownerReferences {
+        apiVersion
+        blockOwnerDeletion
+        controller
+        kind
+        name
+        uid
+      }
+      resourceVersion
+      selfLink
+      uid
+    }
+    spec {
+      projectRef {
+        name
+      }
+      reason
+      revision
+      targets {
+        linux
+        webgl
+        windows
+      }
+    }
+    status {
+      artifactRefs {
+        name
+      }
+      completedAt
+      conditions {
+        lastTransitionTime
+        message
+        observedGeneration
+        reason
+        status
+        type
+      }
+      kopf
+      observedGeneration
+      phase
+      pipelineRuns {
+        name
+        namespace
+        uid
+      }
+      startedAt
+    }
+  }
+}

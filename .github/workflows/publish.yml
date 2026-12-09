@@ -1,0 +1,50 @@
+name: publish
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    # npm Trusted Publishing: auth is the GitHub OIDC token (id-token: write).
+    # Requires npm >= 11.5.1 and NO NODE_AUTH_TOKEN (a configured token
+    # preempts the OIDC exchange).
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - run: npm install -g npm@latest
+      - run: corepack enable
+      # A tag whose package.json declares another version would try to
+      # republish that version, which npm rejects, while the tag looks released.
+      - name: tag must match package.json version
+        run: |
+          TAG_VERSION="${GITHUB_REF_NAME#v}"
+          PKG_VERSION="$(node -p "require('./package.json').version")"
+          if [ "$TAG_VERSION" != "$PKG_VERSION" ]; then
+            echo "::error::tag ${GITHUB_REF_NAME} declares package.json version ${PKG_VERSION}; bump the version before tagging"
+            exit 1
+          fi
+      - run: yarn install --immutable
+      - run: yarn test --runInBand
+      - run: yarn test:package
+      - run: yarn pack --out "$RUNNER_TEMP/cli.tgz"
+      # Prerelease tags (anything with a '-') publish under the `next`
+      # dist-tag; release tags publish as `latest`.
+      - run: |
+          if [[ "${GITHUB_REF_NAME}" == *"-"* ]]; then
+            NPM_TAG="next"
+          else
+            NPM_TAG="latest"
+          fi
+          npm publish "$RUNNER_TEMP/cli.tgz" --access public --provenance --tag "$NPM_TAG"

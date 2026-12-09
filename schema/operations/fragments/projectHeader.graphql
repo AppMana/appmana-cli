@@ -1,0 +1,7 @@
+fragment projectHeader on Project {
+  id
+  name
+  description
+  purpose
+  archivedAt
+}

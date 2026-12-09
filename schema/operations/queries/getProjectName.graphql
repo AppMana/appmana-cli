@@ -1,0 +1,6 @@
+query getProjectName($projectId: BigInt!) {
+  projectById(id: $projectId) {
+    id
+    name
+  }
+}

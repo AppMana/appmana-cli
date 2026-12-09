@@ -1,0 +1,103 @@
+query cliReadBuildNamespacedBuildArtifactStatus($namespace: String!, $name: String!, $pretty: String, $resourceVersion: String, $cluster: String!) {
+  readBuildNamespacedBuildArtifactStatus(
+    namespace: $namespace
+    name: $name
+    pretty: $pretty
+    resourceVersion: $resourceVersion
+    cluster: $cluster
+  ) {
+    apiVersion
+    kind
+    metadata {
+      annotations
+      creationTimestamp
+      deletionGracePeriodSeconds
+      deletionTimestamp
+      finalizers
+      generateName
+      generation
+      labels
+      managedFields {
+        apiVersion
+        fieldsType
+        fieldsV1
+        manager
+        operation
+        subresource
+        time
+      }
+      name
+      namespace
+      ownerReferences {
+        apiVersion
+        blockOwnerDeletion
+        controller
+        kind
+        name
+        uid
+      }
+      resourceVersion
+      selfLink
+      uid
+    }
+    spec {
+      capabilities
+      catalog {
+        metadataDigests
+        sourceRef {
+          name
+          uid
+        }
+      }
+      createdAt
+      delivery {
+        entrypoint
+        kind
+      }
+      oci {
+        digest
+        repository
+      }
+      platformDescriptors {
+        architecture
+        os
+        osVersion
+        variant
+      }
+      platforms
+      plugins
+      projectRef {
+        name
+        namespace
+        uid
+      }
+      revision
+      runtimeContract
+      unityVersion
+      webgl {
+        digest
+        oci {
+          digest
+          repository
+        }
+        url
+      }
+    }
+    status {
+      catalogAvailable
+      conditions {
+        lastTransitionTime
+        message
+        observedGeneration
+        reason
+        status
+        type
+      }
+      kopf
+      observedGeneration
+      phase
+      ready
+      verifiedPlatforms
+    }
+  }
+}

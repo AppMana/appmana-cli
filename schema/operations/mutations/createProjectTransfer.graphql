@@ -1,0 +1,5 @@
+mutation createProjectTransfer($cluster: String!, $namespace: String!, $input: ProjectTransferInput!) {
+  createBuildNamespacedProjectTransfer(cluster: $cluster, namespace: $namespace, input: $input) {
+    ...projectTransfer
+  }
+}

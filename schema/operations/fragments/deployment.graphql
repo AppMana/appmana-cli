@@ -1,0 +1,26 @@
+fragment deployment on AppsV1Deployment {
+  metadata {
+    name
+    namespace
+    uid
+    annotations
+  }
+  spec {
+    replicas
+  }
+  status {
+    conditions {
+      status
+      message
+      lastTransitionTime
+      lastUpdateTime
+      reason
+      type
+    }
+    replicas
+    availableReplicas
+    readyReplicas
+    unavailableReplicas
+    updatedReplicas
+  }
+}

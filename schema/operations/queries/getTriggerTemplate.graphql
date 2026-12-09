@@ -1,0 +1,3 @@
+query getTriggerTemplate($cluster: String!, $namespace:String!, $name: String!) {
+  readTektonNamespacedTriggerTemplate(cluster: $cluster, namespace: $namespace, name: $name)
+}

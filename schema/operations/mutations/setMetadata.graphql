@@ -1,0 +1,8 @@
+mutation setMetadata($artifactId: String!, $metadata: [MetadatumInput!]!) {
+  setMetadata(input: {artifact: $artifactId, allMetadata: $metadata}) {
+    metadata {
+      name
+      content
+    }
+  }
+}

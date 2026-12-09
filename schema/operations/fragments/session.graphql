@@ -1,0 +1,22 @@
+fragment session on Session {
+  id
+  avgPing
+  browserByBrowser {
+    id
+    name
+  }
+  creativeId
+  startedAt
+  loadedAt
+  endedAt
+  platformByPlatform {
+    id
+    name
+    mobile
+    color
+  }
+  regionByRegion {
+    id
+    displayName
+  }
+}

@@ -1,0 +1,7 @@
+query getGeneralCreativeSettings($creativeId: BigInt!) {
+  creativeById(id: $creativeId) {
+    id
+    name
+    description
+  }
+}

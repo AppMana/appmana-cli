@@ -1,0 +1,62 @@
+query dataMigrations($cluster: String!) {
+  listBuildMigration(cluster: $cluster) {
+    items {
+      metadata {
+        name
+        creationTimestamp
+      }
+      spec {
+        engine
+        migration
+        dataVersion
+        mode
+        reason
+      }
+      status {
+        phase
+        title
+        description
+        message
+        dataVersion
+        schemaVersion {
+          from
+          to
+        }
+        scope {
+          group
+          resource
+        }
+        image
+        job
+        startedAt
+        completedAt
+        progress {
+          total
+          processed
+          changed
+          unchanged
+          failed
+        }
+        ledger {
+          namespace
+          configMap
+        }
+      }
+    }
+  }
+}
+
+query dataMigrationLedger($cluster: String!, $name: String!) {
+  buildToStreamMigrationLedger(cluster: $cluster, name: $name) {
+    apiVersion
+    kind
+    namespace
+    name
+    uid
+    resourceVersionBefore
+    resourceVersionAfter
+    applied
+    patch
+    inverse
+  }
+}

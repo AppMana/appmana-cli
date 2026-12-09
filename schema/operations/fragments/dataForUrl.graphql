@@ -1,0 +1,16 @@
+fragment dataForUrl on DataForUrl {
+  artifactId
+  delivery
+  fallbackUrl
+  analytics {
+    metaPixelIds
+    tiktokPixelIds
+  }
+  metadata {
+    name
+    content
+  }
+  info {
+    ...artifactInfo
+  }
+}

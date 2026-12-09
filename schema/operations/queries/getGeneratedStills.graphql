@@ -1,0 +1,18 @@
+query getGeneratedStills($creativeId: BigInt!) {
+  allGeneratedStills(condition: { creativeId: $creativeId }) {
+    nodes {
+      id
+      creativeId
+      src
+      createdAt
+      stillIsInAdSetsByGeneratedStillId {
+        nodes {
+          adSetByAdSetId {
+            id
+            name
+          }
+        }
+      }
+    }
+  }
+}

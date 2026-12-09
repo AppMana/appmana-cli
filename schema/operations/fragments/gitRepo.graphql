@@ -1,0 +1,32 @@
+fragment gitRepo on SourceV1GitRepository {
+  metadata {
+    name
+    uid
+    annotations
+    labels
+  }
+  spec {
+    url
+    ref {
+      branch
+      tag
+      semver
+      commit
+      name
+    }
+  }
+  status {
+    artifact {
+      revision
+      digest
+      lastUpdateTime
+    }
+    conditions {
+      type
+      status
+      message
+      lastTransitionTime
+      reason
+    }
+  }
+}

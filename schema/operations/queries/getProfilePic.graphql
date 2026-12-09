@@ -1,0 +1,5 @@
+query getProfilePic($userId: String!) {
+  profilePictureByUserId(userId: $userId) {
+    ...profilePicture
+  }
+}

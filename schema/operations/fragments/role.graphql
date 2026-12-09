@@ -1,0 +1,5 @@
+fragment role on Role {
+  id
+  isAdmin
+  name
+}

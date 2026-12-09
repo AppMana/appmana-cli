@@ -1,0 +1,5 @@
+query getProjectHeader($projectId: BigInt!) {
+  projectById(id: $projectId) {
+    ...projectHeader
+  }
+}

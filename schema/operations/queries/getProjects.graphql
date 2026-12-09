@@ -1,0 +1,12 @@
+query getProjects {
+  allProjects {
+    # Thanks to row level security, this doesn't even need to deal with the user id
+    nodes {
+      id
+      owner
+      purpose
+      name
+      description
+    }
+  }
+}

@@ -1,0 +1,5 @@
+mutation updateGitRepository($cluster: String!, $namespace: String!, $name: String!, $mergePatch: JSON!) {
+  patchSourceV1NamespacedGitRepository(cluster: $cluster, namespace: $namespace, name: $name, input: $mergePatch) {
+    ...gitRepo
+  }
+}

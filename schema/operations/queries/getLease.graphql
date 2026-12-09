@@ -1,0 +1,5 @@
+query getLease($cluster: String!, $namespace: String!, $name: String!) {
+  readCoordinationV1NamespacedLease(cluster: $cluster, namespace: $namespace, name: $name) {
+    ...lease
+  }
+}

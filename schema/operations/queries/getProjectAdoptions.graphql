@@ -1,0 +1,7 @@
+query getProjectAdoptions($cluster: String!, $namespace: String!) {
+  listBuildNamespacedProjectAdoption(cluster: $cluster, namespace: $namespace) {
+    items {
+      ...projectAdoption
+    }
+  }
+}

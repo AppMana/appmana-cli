@@ -1,0 +1,7 @@
+query getBuildProjects($cluster: String!, $namespace: String!) {
+  listBuildNamespacedBuildProject(cluster: $cluster, namespace: $namespace) {
+    items {
+      ...buildProject
+    }
+  }
+}

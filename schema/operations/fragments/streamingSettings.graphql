@@ -1,0 +1,18 @@
+fragment streamingSettings on Project {
+  id
+  streamLatency
+  instanceType
+  maxResolution
+  maxBandwidth
+  maxSessionDuration
+  maxIdleTime
+  maxHoldTime
+  idleSessions
+  dynamicIdleSessions
+  limitSessions
+  regionStreamingSettingsByProjectId {
+    nodes {
+      ...regionStreamingSettings
+    }
+  }
+}

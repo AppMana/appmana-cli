@@ -1,0 +1,10 @@
+query getFbObjectsToTrack($ads: Int, $adsets: Int, $campaigns: Int) {
+  getObjectsToTrack(ads: $ads, adSets: $adsets, campaigns: $campaigns) {
+    owner
+    accessToken
+    accountId
+    ads
+    adSets
+    campaigns
+  }
+}

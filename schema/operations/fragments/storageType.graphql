@@ -1,0 +1,6 @@
+fragment storageType on Storage {
+  id
+  name
+  defaultSize
+  description
+}

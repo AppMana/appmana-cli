@@ -1,0 +1,9 @@
+fragment moderationRequest on ModerationRequest {
+  metadata { name namespace uid generation resourceVersion }
+  spec { requestedBy capability reason imageDigest supersedesUid deploymentRef { name uid } projectRef { name uid } }
+  status {
+    decision { outcome reviewer reason observedGeneration }
+    revocation { reviewer reason observedGeneration }
+    application { phase message observedGeneration }
+  }
+}

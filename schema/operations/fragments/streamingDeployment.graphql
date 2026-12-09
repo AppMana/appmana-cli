@@ -1,0 +1,98 @@
+fragment streamingDeployment on StreamingDeployment {
+  apiVersion
+  kind
+  metadata {
+    name
+    namespace
+    uid
+    annotations
+    generation
+    resourceVersion
+  }
+  spec {
+    projectRef {
+      name
+    }
+    releasePolicy
+    artifactRef {
+      name
+    }
+    clusterTargetRef {
+      name
+    }
+    platforms {
+      linux
+      windows
+    }
+    scaling {
+      minReplicas
+      maxReplicas
+      idleSeconds
+    }
+    graphics {
+      linux
+      windows
+    }
+    resources {
+      requested {
+        cpu
+        memory
+        gpuCount
+        gpuMemoryMiB
+        gpuMemoryGiB
+      }
+    }
+    settings {
+      minBitrate
+      maxBitrate
+      maxEncodingDimension
+      targetFrameRate
+      ltrFrames
+      h264RecoveryAnchorInterval
+      vbvFrames
+      quitInsteadOfIdle
+      useHardwareEncoder
+      smoothPacketPacing
+      nvencHevc
+      webRtcPipelineDiagnostics
+      parkVramWhenIdle
+      osProcessParking
+      cudaCheckpointOnIdle
+      parkSettleSeconds
+      allowLocalRelays
+      allowRemoteRelays
+      relayOnly
+      supportedProtocolsUdp
+      supportedProtocolsTcp
+      minPlayoutDelay
+      maxPlayoutDelay
+      nvEncoderP
+      batchmodeResizableFrameLifetime
+      batchmodeWarmupWidth
+      batchmodeWarmupHeight
+      useInputSystemMultiThreaded
+      useFrameRateControl
+      traceSessionInputs
+      recordSessionVideo
+      sessionRecordingMaxSeconds
+      sessionRecordingMaxMiB
+    }
+  }
+  status {
+    phase
+    runtimeNamespace
+    readyReplicas
+    url
+    artifactRef {
+      name
+    }
+    conditions {
+      type
+      status
+      reason
+      message
+      lastTransitionTime
+      observedGeneration
+    }
+  }
+}

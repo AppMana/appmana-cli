@@ -1,0 +1,7 @@
+query getPlasticRepositories($cluster: String!, $namespace: String!) {
+  listNamespacedPlasticRepository(cluster: $cluster, namespace: $namespace) {
+    items {
+      ...plasticRepo
+    }
+  }
+}

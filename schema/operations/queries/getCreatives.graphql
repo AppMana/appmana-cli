@@ -1,0 +1,7 @@
+query getCreatives($projectId: BigInt!, $includeDeleted: IncludeArchivedOption) {
+  allCreatives(condition: { projectId: $projectId }, includeArchived: $includeDeleted) {
+    nodes {
+      ...creative
+    }
+  }
+}

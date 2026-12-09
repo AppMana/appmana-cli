@@ -1,0 +1,7 @@
+query getStreamingDeployments($cluster: String!, $namespace: String!) {
+  listBuildNamespacedStreamingDeployment(cluster: $cluster, namespace: $namespace) {
+    items {
+      ...streamingDeployment
+    }
+  }
+}

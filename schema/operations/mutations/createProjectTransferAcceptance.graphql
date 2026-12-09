@@ -1,0 +1,26 @@
+mutation createProjectTransferAcceptance(
+  $cluster: String!
+  $namespace: String!
+  $input: ProjectTransferAcceptanceInput!
+) {
+  createBuildNamespacedProjectTransferAcceptance(cluster: $cluster, namespace: $namespace, input: $input) {
+    metadata {
+      name
+      namespace
+      uid
+    }
+    spec {
+      accepted
+      transferRef {
+        name
+        namespace
+        uid
+      }
+    }
+    status {
+      phase
+      sourceAuthorized
+      targetAuthorized
+    }
+  }
+}

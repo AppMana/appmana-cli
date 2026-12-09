@@ -1,0 +1,5 @@
+query getCustomUrl($path: String!) {
+  customUrlByPath(path: $path) {
+    ...customUrl
+  }
+}

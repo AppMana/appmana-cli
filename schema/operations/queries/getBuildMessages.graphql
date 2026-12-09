@@ -1,0 +1,10 @@
+query getBuildMessages($buildId: BigInt!) {
+  buildById(id: $buildId) {
+    id
+    buildMessagesByBuildId {
+      nodes {
+        ...buildMessage
+      }
+    }
+  }
+}

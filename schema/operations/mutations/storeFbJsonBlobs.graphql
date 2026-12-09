@@ -1,0 +1,5 @@
+mutation storeFbJsonBlobs($records: [FbJsonBlobInputRecordInput!]!) {
+  storeJsonBlobs(input: {records: $records}) {
+    integer
+  }
+}

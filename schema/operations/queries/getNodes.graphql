@@ -1,0 +1,17 @@
+query getNodes($cluster: String!) {
+  listCoreV1Node(cluster: $cluster) {
+    items {
+      metadata {
+        name
+        annotations
+        labels
+      }
+      spec {
+        taints {
+          effect
+          value
+        }
+      }
+    }
+  }
+}

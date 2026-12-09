@@ -1,0 +1,5 @@
+query getKeycloakPublic($userName: String!) {
+  keycloakPublicByUsername(userName: $userName) {
+    ...keycloakPublic
+  }
+}

@@ -1,0 +1,8 @@
+fragment storageRecord on StorageRecord {
+  id
+  storageType
+  size
+  creativeByCreativeId {
+    name
+  }
+}

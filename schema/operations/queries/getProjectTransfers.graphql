@@ -1,0 +1,7 @@
+query getProjectTransfers($cluster: String!, $namespace: String!) {
+  listBuildNamespacedProjectTransfer(cluster: $cluster, namespace: $namespace) {
+    items {
+      ...projectTransfer
+    }
+  }
+}

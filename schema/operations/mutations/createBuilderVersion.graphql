@@ -1,0 +1,5 @@
+mutation createBuilderVersion($cluster: String!, $name: String!, $spec: BuilderVersionSpecInput!, $status: BuilderVersionStatusInput) {
+  createNamespacedBuilderVersion(cluster: $cluster, namespace: "appmana", input: {apiVersion: "appmana.com/v1", kind: "BuilderVersion", metadata: {name: $name, namespace: "appmana"}, spec: $spec, status: $status}) {
+    ...builderVersion
+  }
+}

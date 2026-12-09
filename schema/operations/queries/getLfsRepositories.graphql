@@ -1,0 +1,7 @@
+query getLfsRepositories($cluster: String!, $namespace: String!) {
+  listBuildNamespacedLfsRepository(cluster: $cluster, namespace: $namespace) {
+    items {
+      ...lfsRepository
+    }
+  }
+}

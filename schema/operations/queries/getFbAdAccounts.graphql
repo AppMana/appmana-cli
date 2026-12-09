@@ -1,0 +1,9 @@
+query getFbAdAccounts($access_token: String!, $limit: Int) {
+  fbAdAccounts(limit: $limit, access_token: $access_token) {
+    data {
+      account_id
+      id
+      name
+    }
+  }
+}

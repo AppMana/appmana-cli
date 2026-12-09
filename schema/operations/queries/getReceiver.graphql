@@ -1,0 +1,7 @@
+query getReceiver($cluster: String!, $namespace: String!, $name: String!) {
+  readNotificationV1NamespacedReceiver(cluster: $cluster, namespace: $namespace, name: $name) {
+    status {
+      webhookPath
+    }
+  }
+}

@@ -1,0 +1,10 @@
+mutation createStripeInfo($userId: String!, $customerId: String!) {
+  createStripeInfo(input: {stripeInfo: {userId: $userId, customerId: $customerId}}) {
+    stripeInfo {
+      id
+      userId
+      customerId
+      paymentInfoId
+    }
+  }
+}

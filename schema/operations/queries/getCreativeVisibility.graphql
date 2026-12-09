@@ -1,0 +1,5 @@
+query getCreativeVisibility($creativeId: BigInt!) {
+  creativeById(id: $creativeId) {
+    public
+  }
+}

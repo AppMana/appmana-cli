@@ -1,0 +1,33 @@
+fragment projectAdoption on ProjectAdoption {
+  metadata {
+    name
+    namespace
+    uid
+    generation
+    resourceVersion
+  }
+  spec {
+    candidateRef {
+      name
+      namespace
+      uid
+    }
+    artifactIdentity {
+      legacyArtifactId
+      candidateArtifactId
+    }
+    canonicalPaths
+  }
+  status {
+    phase
+    routeTarget
+    observedGeneration
+    conditions {
+      type
+      status
+      reason
+      message
+      observedGeneration
+    }
+  }
+}

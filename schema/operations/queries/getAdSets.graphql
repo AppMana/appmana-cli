@@ -1,0 +1,8 @@
+query getAdSets {
+  allAdSets {
+    nodes {
+      id
+      name
+    }
+  }
+}

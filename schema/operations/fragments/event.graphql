@@ -1,0 +1,23 @@
+fragment event on CoreV1Event {
+  metadata {
+    uid
+    name
+    namespace
+    creationTimestamp
+    deletionTimestamp
+  }
+  type
+  message
+  reason
+  eventTime
+  firstTimestamp
+  lastTimestamp
+  count
+  action
+  involvedObject {
+    name
+    apiVersion
+    kind
+    uid
+  }
+}

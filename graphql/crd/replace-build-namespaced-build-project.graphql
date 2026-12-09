@@ -1,0 +1,168 @@
+mutation cliReplaceBuildNamespacedBuildProject($namespace: String!, $name: String!, $pretty: String, $dryRun: String, $fieldManager: String, $fieldValidation: String, $input: BuildProjectInput!, $cluster: String!) {
+  replaceBuildNamespacedBuildProject(
+    namespace: $namespace
+    name: $name
+    pretty: $pretty
+    dryRun: $dryRun
+    fieldManager: $fieldManager
+    fieldValidation: $fieldValidation
+    input: $input
+    cluster: $cluster
+  ) {
+    apiVersion
+    kind
+    metadata {
+      annotations
+      creationTimestamp
+      deletionGracePeriodSeconds
+      deletionTimestamp
+      finalizers
+      generateName
+      generation
+      labels
+      managedFields {
+        apiVersion
+        fieldsType
+        fieldsV1
+        manager
+        operation
+        subresource
+        time
+      }
+      name
+      namespace
+      ownerReferences {
+        apiVersion
+        blockOwnerDeletion
+        controller
+        kind
+        name
+        uid
+      }
+      resourceVersion
+      selfLink
+      uid
+    }
+    spec {
+      displayName
+      lfs {
+        enabled
+        unlimited
+      }
+      presentation {
+        analytics {
+          metaPixelIds
+          tiktokPixelIds
+        }
+        fallbackUrl
+        forcePortrait
+        metadata
+        playerMaxWidth
+      }
+      runtimeAppSettings
+      runtimeDefaults {
+        idlePolicy
+        maxBitrate
+        maxEncodingDimension
+        minBitrate
+      }
+      sessionVideoRecording
+      source {
+        credentialBindingRef {
+          name
+        }
+        git {
+          repository
+        }
+        plastic {
+          repository
+          server
+        }
+        provider
+        revision
+      }
+      targets {
+        linux
+        webgl
+        windows
+      }
+      unity {
+        projectPath
+        version
+      }
+      webgl {
+        releasePolicy
+        traceSessionInputs
+        graphicsApIs
+      }
+      webglPublicationRef {
+        name
+        uid
+      }
+    }
+    status {
+      webglLastPromotedOrder
+      webglPublicationRef {
+        name
+        uid
+      }
+      activeBuildRefs {
+        name
+      }
+      conditions {
+        lastTransitionTime
+        message
+        observedGeneration
+        reason
+        status
+        type
+      }
+      kopf
+      latestArtifactRefs {
+        name
+      }
+      lfsAccess {
+        buildClientId
+        repositoryId
+        repositoryRef {
+          name
+        }
+        url
+      }
+      lfsConfiguration {
+        buildClientId
+        clientId
+        commitUrl
+        managed
+        repository
+        repositoryId
+        revision
+        unlimited
+        url
+      }
+      libraryCache {
+        clientId
+        prefix
+      }
+      observedGeneration
+      phase
+      releaseRef {
+        name
+        namespace
+        uid
+      }
+      resolvedUnityVersion
+      sourceRevision
+      buildStorage {
+        files {
+          clientId
+          prefix
+        }
+        publication {
+          clientId
+          prefix
+        }
+      }
+    }
+  }
+}

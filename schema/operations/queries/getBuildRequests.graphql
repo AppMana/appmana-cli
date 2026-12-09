@@ -1,0 +1,7 @@
+query getBuildRequests($cluster: String!, $namespace: String!) {
+  listBuildNamespacedBuildRequest(cluster: $cluster, namespace: $namespace) {
+    items {
+      ...buildRequest
+    }
+  }
+}

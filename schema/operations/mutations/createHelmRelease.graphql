@@ -1,0 +1,44 @@
+mutation createHelmRelease($cluster: String!, $name: String!, $namespace: String!, $values: JSON!, $chart: HelmToolkitFluxcdIoV2HelmReleaseSpecChartSpecChart!, $annotations: JSON, $labels: JSON, $interval: HelmToolkitFluxcdIoV2HelmReleaseSpecInterval!) {
+  createHelmV2NamespacedHelmRelease(cluster: $cluster, namespace: $namespace,
+    input: {
+      apiVersion: "helm.toolkit.fluxcd.io/v2"
+      kind: "HelmRelease",
+      metadata: {
+        name: $name,
+        namespace: $namespace,
+        annotations: $annotations,
+        labels: $labels
+      },
+      spec: {
+        interval: $interval,
+        # Don't block the HelmRelease reconcile on pods becoming Ready. Unity
+        # deployment pods can stay Pending indefinitely (no Windows GPU room,
+        # KEDA scaling above capacity) — without disableWait, every replica
+        # change makes Helm wait the full timeout, exhausts upgrade retries,
+        # and piles up orphan ReplicaSets. With disableWait the Helm release
+        # commits as soon as the manifests apply; the deployment controller
+        # converges in the background.
+        install: { disableWait: true },
+        upgrade: {
+          disableWait: true,
+          # Negative = retry forever; pair with disableWait so the controller
+          # keeps reconciling rather than landing on "upgrade retries exhausted".
+          remediation: { retries: -1 }
+        },
+        chart: {
+          spec: {
+            chart: $chart,
+            sourceRef: {
+              kind: GitRepository,
+              name: "flux-system",
+              namespace: "flux-system"
+            }
+          }
+        },
+        values: $values
+      }
+    }
+  ) {
+    ...helmRelease
+  }
+}

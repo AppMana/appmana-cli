@@ -1,0 +1,30 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request: {}
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: corepack enable
+      - run: yarn install --immutable
+      - run: yarn test --runInBand
+      - run: yarn test:package
+      - name: install the packed CLI
+        run: |
+          yarn pack --out "$RUNNER_TEMP/cli.tgz"
+          smoke="$(mktemp -d)"
+          cd "$smoke"
+          npm install --ignore-scripts --no-audit --no-fund "$RUNNER_TEMP/cli.tgz"
+          ./node_modules/.bin/appmana --help
+          ./node_modules/.bin/appmana projects --help

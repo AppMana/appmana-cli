@@ -1,0 +1,7 @@
+query fbGeneratePreview($access_token: String!, $id: String!, $adFormat: FbAdFormat!) {
+  fbAdPreviews(access_token: $access_token, id: $id, ad_format: $adFormat) {
+    data {
+      body
+    }
+  }
+}

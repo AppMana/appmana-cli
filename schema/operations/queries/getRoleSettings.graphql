@@ -1,0 +1,5 @@
+query getRoleSettings($roleId: BigInt!) {
+  roleById(id: $roleId) {
+    ...roleSettings
+  }
+}

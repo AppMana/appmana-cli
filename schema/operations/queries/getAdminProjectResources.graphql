@@ -1,0 +1,11 @@
+query getAdminProjectResources($cluster: String!) {
+  listBuildBuildProjectForAllNamespaces(cluster: $cluster) {
+    items { ...buildProject }
+  }
+  listBuildArtifactAliasForAllNamespaces(cluster: $cluster) {
+    items { ...artifactAlias }
+  }
+  listBuildStreamingDeploymentForAllNamespaces(cluster: $cluster) {
+    items { ...streamingDeployment }
+  }
+}

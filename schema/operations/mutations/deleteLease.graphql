@@ -1,0 +1,5 @@
+mutation deleteLease($cluster: String!, $namespace: String!, $name: String!) {
+  deleteCoordinationV1NamespacedLease(cluster: $cluster, namespace: $namespace, name: $name) {
+    code
+  }
+}

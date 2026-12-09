@@ -1,0 +1,125 @@
+mutation cliReplaceBuildNamespacedWorkspaceEntitlementStatus($namespace: String!, $name: String!, $pretty: String, $dryRun: String, $fieldManager: String, $fieldValidation: String, $input: WorkspaceEntitlementInput!, $cluster: String!) {
+  replaceBuildNamespacedWorkspaceEntitlementStatus(
+    namespace: $namespace
+    name: $name
+    pretty: $pretty
+    dryRun: $dryRun
+    fieldManager: $fieldManager
+    fieldValidation: $fieldValidation
+    input: $input
+    cluster: $cluster
+  ) {
+    apiVersion
+    kind
+    metadata {
+      annotations
+      creationTimestamp
+      deletionGracePeriodSeconds
+      deletionTimestamp
+      finalizers
+      generateName
+      generation
+      labels
+      managedFields {
+        apiVersion
+        fieldsType
+        fieldsV1
+        manager
+        operation
+        subresource
+        time
+      }
+      name
+      namespace
+      ownerReferences {
+        apiVersion
+        blockOwnerDeletion
+        controller
+        kind
+        name
+        uid
+      }
+      resourceVersion
+      selfLink
+      uid
+    }
+    spec {
+      allowedBuildTargets
+      allowedClusterTargets
+      executionClassRef {
+        name
+      }
+      limits {
+        agentWorkspace {
+          enabled
+          groups
+          maxSandboxes
+          storage
+        }
+        maxConcurrentBuilds
+        maxDeployments
+        maxProjects
+        resources {
+          cpu
+          gpuCount
+          gpuMemoryGiB
+          gpuMemoryMiB
+          memory
+        }
+        runtimeAppSettings
+        sessionVideoRecording
+      }
+      overrides {
+        agentWorkspace {
+          enabled
+          groups
+          maxSandboxes
+          storage
+        }
+        executionClassRef {
+          name
+        }
+        maxConcurrentBuilds
+        maxDeployments
+        maxProjects
+        resources {
+          cpu
+          gpuCount
+          gpuMemoryGiB
+          gpuMemoryMiB
+          memory
+        }
+        runtimeAppSettings
+        sessionVideoRecording
+      }
+      playerOriginRef {
+        name
+        uid
+      }
+      runtimeAppSettings
+      scriptExecution {
+        reviewRef {
+          name
+          uid
+        }
+        trusted
+        workspaceUid
+      }
+      sessionVideoRecording
+    }
+    status {
+      conditions {
+        lastTransitionTime
+        message
+        observedGeneration
+        reason
+        status
+        type
+      }
+      enforced
+      kopf
+      observedGeneration
+      phase
+    }
+  }
+}

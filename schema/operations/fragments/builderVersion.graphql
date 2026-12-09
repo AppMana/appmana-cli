@@ -1,0 +1,17 @@
+fragment builderVersion on BuilderVersion {
+  metadata {
+    uid
+    name
+    namespace
+  }
+  spec {
+    unityVersion
+    package
+    platform
+    windowsVersion
+    changeset
+  }
+  status {
+    currentImage
+  }
+}

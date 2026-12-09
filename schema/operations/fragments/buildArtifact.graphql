@@ -1,0 +1,31 @@
+fragment buildArtifact on BuildArtifact {
+  apiVersion
+  kind
+  metadata {
+    name
+    namespace
+    uid
+    creationTimestamp
+  }
+  spec {
+    createdAt
+    projectRef {
+      name
+      namespace
+      uid
+    }
+    revision
+    platforms
+    runtimeContract
+    unityVersion
+    oci {
+      repository
+      digest
+    }
+  }
+  status {
+    phase
+    ready
+    verifiedPlatforms
+  }
+}

@@ -1,0 +1,64 @@
+query cliReadBuildNamespacedArtifactPublicationStatus($namespace: String!, $name: String!, $pretty: String, $resourceVersion: String, $cluster: String!) {
+  readBuildNamespacedArtifactPublicationStatus(
+    namespace: $namespace
+    name: $name
+    pretty: $pretty
+    resourceVersion: $resourceVersion
+    cluster: $cluster
+  ) {
+    apiVersion
+    kind
+    metadata {
+      annotations
+      creationTimestamp
+      deletionGracePeriodSeconds
+      deletionTimestamp
+      finalizers
+      generateName
+      generation
+      labels
+      managedFields {
+        apiVersion
+        fieldsType
+        fieldsV1
+        manager
+        operation
+        subresource
+        time
+      }
+      name
+      namespace
+      ownerReferences {
+        apiVersion
+        blockOwnerDeletion
+        controller
+        kind
+        name
+        uid
+      }
+      resourceVersion
+      selfLink
+      uid
+    }
+    spec {
+      artifactRef {
+        name
+        uid
+      }
+      desiredState
+      requestNonce
+    }
+    status {
+      binding
+      error
+      invalidationId
+      kopf
+      lastCheckedAt
+      observedGeneration
+      phase
+      reason
+      url
+      invalidationCallerReference
+    }
+  }
+}

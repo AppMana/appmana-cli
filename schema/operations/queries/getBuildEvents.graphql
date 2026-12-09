@@ -1,0 +1,10 @@
+query getBuildEvents($buildId: BigInt!) {
+  buildById(id: $buildId) {
+    id
+    buildEventsByBuildId {
+      nodes {
+        ...buildEvent
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+mutation updateHelmRelease($cluster: String!, $namespace: String!, $name: String!, $mergePatch: JSON!) {
+  patchHelmV2NamespacedHelmRelease(cluster: $cluster, namespace: $namespace, name: $name, input: $mergePatch) {
+    ...helmRelease
+  }
+}

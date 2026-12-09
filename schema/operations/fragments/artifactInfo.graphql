@@ -1,0 +1,4 @@
+fragment artifactInfo on ArtifactInfo {
+  force4By5
+  playerMaxWidth
+}

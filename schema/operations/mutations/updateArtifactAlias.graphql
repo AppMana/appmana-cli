@@ -1,0 +1,5 @@
+mutation updateArtifactAlias($cluster: String!, $namespace: String!, $name: String!, $input: JSON!) {
+  patchBuildNamespacedArtifactAlias(cluster: $cluster, namespace: $namespace, name: $name, input: $input) {
+    ...artifactAlias
+  }
+}

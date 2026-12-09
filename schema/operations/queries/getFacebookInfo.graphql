@@ -1,0 +1,5 @@
+query getFacebookInfo($userId: String!) {
+  facebookInfoByUserId(userId: $userId) {
+    ...facebookInfo
+  }
+}

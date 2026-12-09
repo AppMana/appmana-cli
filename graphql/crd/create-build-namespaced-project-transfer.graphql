@@ -1,0 +1,91 @@
+mutation cliCreateBuildNamespacedProjectTransfer($namespace: String!, $pretty: String, $dryRun: String, $fieldManager: String, $fieldValidation: String, $input: ProjectTransferInput!, $cluster: String!) {
+  createBuildNamespacedProjectTransfer(
+    namespace: $namespace
+    pretty: $pretty
+    dryRun: $dryRun
+    fieldManager: $fieldManager
+    fieldValidation: $fieldValidation
+    input: $input
+    cluster: $cluster
+  ) {
+    apiVersion
+    kind
+    metadata {
+      annotations
+      creationTimestamp
+      deletionGracePeriodSeconds
+      deletionTimestamp
+      finalizers
+      generateName
+      generation
+      labels
+      managedFields {
+        apiVersion
+        fieldsType
+        fieldsV1
+        manager
+        operation
+        subresource
+        time
+      }
+      name
+      namespace
+      ownerReferences {
+        apiVersion
+        blockOwnerDeletion
+        controller
+        kind
+        name
+        uid
+      }
+      resourceVersion
+      selfLink
+      uid
+    }
+    spec {
+      artifactPolicy
+      preserveAliases
+      projectRef {
+        name
+      }
+      targetNamespace
+    }
+    status {
+      acceptanceRef {
+        name
+        namespace
+        uid
+      }
+      conditions {
+        lastTransitionTime
+        message
+        observedGeneration
+        reason
+        status
+        type
+      }
+      cutoverTime
+      failureMessage
+      kopf
+      observedGeneration
+      phase
+      routeRefs {
+        name
+        uid
+      }
+      stagedRefs {
+        kind
+        name
+        namespace
+        resourceVersion
+        uid
+      }
+      transferPhase
+      transferredProjectRef {
+        name
+        namespace
+        uid
+      }
+    }
+  }
+}

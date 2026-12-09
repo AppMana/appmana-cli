@@ -1,0 +1,5 @@
+query getFbAdAccount($access_token: String!, $account: String!) {
+  fbAdAccount(access_token: $access_token, account: $account) {
+    ...fbAdAccount
+  }
+}

@@ -1,0 +1,8 @@
+query getEnvironmentVariables($creativeId: BigInt!) {
+  creativeById(id: $creativeId) {
+    id
+    environmentVariables {
+      ...environmentVariable
+    }
+  }
+}

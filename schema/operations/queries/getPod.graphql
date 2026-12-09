@@ -1,0 +1,5 @@
+query getPod($cluster: String!, $namespace: String!, $name: String!) {
+  readCoreV1NamespacedPod(cluster: $cluster, namespace: $namespace, name: $name) {
+    ...pod
+  }
+}

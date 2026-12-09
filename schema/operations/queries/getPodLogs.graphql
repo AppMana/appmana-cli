@@ -1,0 +1,3 @@
+query getPodLogs($cluster: String!, $namespace: String!, $name: String!, $timestamps: Boolean, $container: String) {
+  readCoreV1NamespacedPodLog(cluster: $cluster, namespace: $namespace, name: $name, timestamps: $timestamps, tailLines: 500, container: $container)
+}

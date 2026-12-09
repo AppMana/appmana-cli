@@ -1,0 +1,32 @@
+fragment projectTransfer on ProjectTransfer {
+  metadata {
+    name
+    namespace
+    uid
+    creationTimestamp
+  }
+  spec {
+    projectRef {
+      name
+    }
+    targetNamespace
+    preserveAliases
+    artifactPolicy
+  }
+  status {
+    phase
+    transferPhase
+    failureMessage
+    transferredProjectRef {
+      name
+      namespace
+      uid
+    }
+    conditions {
+      type
+      status
+      reason
+      message
+    }
+  }
+}

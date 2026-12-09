@@ -1,0 +1,11 @@
+fragment plasticRepo on PlasticRepository {
+  metadata {
+    name
+    uid
+  }
+  status {
+    message
+    changeset
+    success
+  }
+}
