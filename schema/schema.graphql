@@ -4650,6 +4650,10 @@ type Query implements Node {
   patch that undoes it. Platform administrators only.
   """
   buildToStreamMigrationLedger(cluster: String!, name: String!): [MigrationLedgerEntry!]!
+  """
+  The project's WebGL URLs with the build each plays, and the builds they can be pointed at.
+  """
+  buildToStreamWebglBuilds(cluster: String!, namespace: String!, project: String!): WebglBuilds!
   """list objects of kind Migration"""
   listBuildMigration(
     """
@@ -6726,6 +6730,12 @@ type Mutation {
   the revision and the targets set to true, creates it as the caller, and returns the created resource.
   """
   buildToStreamSubmitBuild(cluster: String!, namespace: String!, project: String!, revision: String!, windows: Boolean, linux: Boolean, webgl: Boolean): JSON!
+  """
+  Chooses the build one WebGL URL of a project plays: the project's own URL, or the link named. Pass artifact or
+  publication to pin a build of this project that is already published, or latest to follow the project's newest
+  build (for a link, whatever the project's own URL plays). Anything else is refused and the URL is left as it was.
+  """
+  buildToStreamSelectWebglBuild(cluster: String!, namespace: String!, project: String!, link: String, artifact: String, publication: String, latest: Boolean, dryRun: Boolean): WebglBuildSelection!
   """
   Deletes one legacy Unity runtime HelmRelease, refusing operator-managed and GitOps-managed releases and any
   other chart. The delete is conditional on the UID and resourceVersion that were checked. Platform administrators only.
@@ -13421,6 +13431,69 @@ type Subscription {
   subscribeReadBuildNamespacedBuildRequest(namespace: String!, name: String!, pretty: String, resourceVersion: String, cluster: String!): BuildRequest!
 }
 
+"""What a WebGL URL plays."""
+enum WebglUrlMode {
+  """
+  The project's own URL: the newest successful WebGL build, published automatically.
+  """
+  latest
+  """A link: whatever the project's own URL plays."""
+  project
+  """One chosen build, until another is selected."""
+  pinned
+}
+
+enum WebglBuildState {
+  """Public; a URL can play it."""
+  published
+  """Being copied to public delivery."""
+  preparing
+  """Was public and no longer is."""
+  withdrawn
+  """Never published."""
+  unpublished
+}
+
+type WebglUrl {
+  """The ArtifactAlias that owns this URL; null for the project's own URL."""
+  link: String
+  watchPath: String!
+  mode: WebglUrlMode!
+  """
+  The BuildArtifact the URL plays now; null when nothing is selected or its build is gone.
+  """
+  artifact: String
+  """The ArtifactPublication that serves it."""
+  publication: String
+}
+
+type WebglBuild {
+  """BuildArtifact name"""
+  artifact: String!
+  """BuildArtifact UID"""
+  uid: String!
+  revision: String
+  createdAt: String
+  state: WebglBuildState!
+  """The publication a URL selecting this build would play."""
+  publication: String
+}
+
+type WebglBuilds {
+  """The project's own URL first, then its links that play WebGL."""
+  urls: [WebglUrl!]!
+  """Completed WebGL builds of the project, newest first."""
+  builds: [WebglBuild!]!
+}
+
+type WebglBuildSelection {
+  """True when Kubernetes validated the change without applying it."""
+  dryRun: Boolean!
+  url: WebglUrl!
+  """What the URL played before, for rollback."""
+  previous: WebglUrl!
+}
+
 type LegacyRuntimeRelease {
   namespace: String!
   name: String!
@@ -16151,6 +16224,7 @@ scalar Buildalpha1ExecutionClassStatusConditionsItemsType
 enum Buildalpha1ArtifactAliasSpecTargetRefKind {
   BuildProject
   StreamingDeployment
+  ArtifactPublication
 }
 
 scalar Buildalpha1ArtifactAliasSpecTargetRefName
@@ -42052,6 +42126,10 @@ type DataForUrl {
   `webgl` when the route plays a project's WebGL build in the browser; null for a stream.
   """
   delivery: String
+  """
+  `ready` when the route plays now; `building` while its target's first build is produced; `not-ready` while its target has nothing to play.
+  """
+  readiness: String
   """HTTPS page the player redirects to when the stream cannot start."""
   fallbackUrl: String
   analytics: WatchAnalytics

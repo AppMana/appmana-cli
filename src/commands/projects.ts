@@ -7,6 +7,7 @@ import type { CliReadBuildNamespacedArtifactPublicationQuery, CliReadBuildNamesp
 import { CliError, usageError } from "../errors";
 import { parseTarget } from "../target";
 import { generatedCommandSpecs } from "./generated";
+import { runOperation } from "./manual";
 import { parseCommand, type CommandContext, type CommandSpec } from "./registry";
 
 const generated = generatedCommandSpecs(generatedCommands);
@@ -169,96 +170,11 @@ export const projectCommands: CommandSpec[] = [
     },
   },
   {
-    noun: "projects", verb: "select-webgl",
-    summary: "Select an already Published, UID-bound WebGL release or switch back to automatic latest selection (--latest).",
-    positionals: [{ name: "project", required: true }],
-    options: {
-      publication: { type: "string", description: "Published WebGL ArtifactPublication in this workspace (pins the release unless --latest is also passed)" },
-      latest: { type: "boolean", description: "Follow the latest Ready WebGL build automatically (optionally seeded from --publication)" },
-      "dry-run": { type: "boolean", description: "Validate selection without changing the project's release" },
-    },
-    run: async (context, parsed) => {
-      const target = parseTarget(parsed.positionals[0], context.config, context.global, { requireName: true });
-      const scope = `${target.cluster}/${target.namespace}`;
-      const followLatest = Boolean(parsed.values.latest);
-      const publicationArg = parsed.values.publication ? String(parsed.values.publication) : undefined;
-      if (!followLatest && !publicationArg) {
-        throw usageError("pass --publication <name> to pin a release or --latest to follow the latest WebGL build automatically");
-      }
-      const project = await invoke(context, "build-projects", "get", [`${scope}/${target.name}`]) as Project;
-      if (project.metadata?.deletionTimestamp) {
-        throw usageError("the project is deleting");
-      }
-      if (!project.metadata?.resourceVersion) {
-        throw usageError("project resource version is required for selection");
-      }
-      if (followLatest && !publicationArg) {
-        const currentPin = project.spec.webglPublicationRef;
-        const result = await invoke(context, "build-projects", "patch", [`${scope}/${target.name}`, "--input", JSON.stringify({
-          metadata: { resourceVersion: project.metadata.resourceVersion },
-          spec: {
-            webgl: { releasePolicy: "latest" },
-            ...(currentPin ? { webglPublicationRef: null } : {}),
-          },
-        }), ...(parsed.values["dry-run"] ? ["--dry-run", "All"] : [])]);
-        return { dryRun: Boolean(parsed.values["dry-run"]), mode: "latest",
-          previousPublication: currentPin ?? null, project: result,
-          next: `appmana projects get ${scope}/${target.name} -o json` };
-      }
-      const name = resourceName(publicationArg!, "--publication");
-      const publication = await invoke(context, "artifact-publications", "get", [`${scope}/${name}`]) as Publication;
-      if (publication.metadata?.deletionTimestamp ||
-          publication.spec.desiredState !== "Published" || publication.status?.phase !== "Published") {
-        throw usageError("the publication must be Published and neither resource may be deleting");
-      }
-      const ref = publication.spec.artifactRef;
-      const artifact = await invoke(context, "build-artifacts", "get", [`${scope}/${resourceName(ref.name, "artifactRef")}`]) as Artifact;
-      requireArtifactOwner(artifact, project, target.namespace, target.name!);
-      const binding = publication.status.binding as {
-        kind?: string;
-        artifactUID?: string;
-        entrypoint?: unknown;
-        files?: unknown;
-      } | null;
-      if (!ref.uid || artifact.metadata?.uid !== ref.uid || binding?.kind !== "webgl" || binding.artifactUID !== ref.uid) {
-        throw usageError("the publication must bind the current artifact UID as WebGL");
-      }
-      if (typeof binding.entrypoint !== "string" || !binding.entrypoint ||
-          !binding.files || typeof binding.files !== "object" || Array.isArray(binding.files)) {
-        throw usageError("the WebGL publication binding is missing its entrypoint or file index");
-      }
-      const files = Object.keys(binding.files);
-      for (const suffix of [".loader.js", ".framework.js.br", ".data.br", ".wasm.br"]) {
-        const matches = files.filter(path => path.startsWith("Build/") && path.endsWith(suffix));
-        if (matches.length !== 1) {
-          throw usageError(
-            `the WebGL publication cannot be served by public WebGL delivery: expected exactly one Build/*${suffix} file (found ${matches.length})`,
-          );
-        }
-      }
-      if (!project.metadata?.resourceVersion || !publication.metadata?.uid) {
-        throw usageError("project resource version and publication UID are required for selection");
-      }
-      const result = await invoke(context, "build-projects", "patch", [`${scope}/${target.name}`, "--input", JSON.stringify({
-        metadata: { resourceVersion: project.metadata.resourceVersion },
-        spec: {
-          webgl: { releasePolicy: followLatest ? "latest" : "pinned" },
-          webglPublicationRef: { name, uid: publication.metadata.uid },
-        },
-      }), ...(parsed.values["dry-run"] ? ["--dry-run", "All"] : [])]);
-      return { dryRun: Boolean(parsed.values["dry-run"]), mode: followLatest ? "latest" : "pinned",
-        previousPublication: project.spec.webglPublicationRef ?? null,
-        project: result,
-        next: `appmana projects get ${scope}/${target.name} -o json`,
-        ...(followLatest ? {} : { followLatest: `appmana projects follow-latest ${scope}/${target.name}` }) };
-    },
-  },
-  {
     noun: "projects", verb: "follow-latest",
     summary: "Restore automatic follow-latest promotion for a project's WebGL release and/or StreamingDeployment.",
     positionals: [{ name: "project", required: true }],
     options: {
-      webgl: { type: "boolean", description: "Restore spec.webgl.releasePolicy=latest and clear any manual spec.webglPublicationRef pin" },
+      webgl: { type: "boolean", description: "Return the project's own WebGL URL to the latest build; for a link use projects select-webgl --link <name> --latest" },
       streaming: { type: "boolean", description: "Restore spec.releasePolicy=latest on the project's StreamingDeployment" },
       deployment: { type: "string", description: "StreamingDeployment name (implies --streaming; required when multiple deployments exist)" },
       "dry-run": { type: "boolean", description: "Validate patches at the API without persisting changes" },
@@ -289,28 +205,8 @@ export const projectCommands: CommandSpec[] = [
       const out: Record<string, unknown> = { dryRun };
 
       if (wantsWebgl) {
-        const resourceVersion = project.metadata?.resourceVersion;
-        if (!resourceVersion) {
-          throw usageError("project resource version is required to restore WebGL follow-latest");
-        }
-        const currentPin = project.spec.webglPublicationRef ?? null;
-        const patchedProject = await invoke(context, "build-projects", "patch", [
-          `${scope}/${target.name}`,
-          "--input",
-          JSON.stringify({
-            metadata: { resourceVersion },
-            spec: {
-              webgl: { releasePolicy: "latest" },
-              ...(currentPin ? { webglPublicationRef: null } : {}),
-            },
-          }),
-          ...dryArgs,
-        ]);
-        out.webgl = {
-          mode: "latest",
-          previousPublication: currentPin,
-          project: patchedProject,
-        };
+        out.webgl = await runOperation(context, context.documents.selectWebglBuild,
+          { cluster: target.cluster, namespace: target.namespace, project: target.name, latest: true, dryRun });
       }
 
       if (wantsStreaming) {

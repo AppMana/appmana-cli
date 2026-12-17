@@ -54,7 +54,8 @@ it("uses the existing authenticated GraphQL path throughout streaming and WebGL 
       patchBuildNamespacedStreamingDeployment: deployment,
       createBuildNamespacedArtifactAlias: { metadata: { name: "play-game" }, status: { phase: "Pending" } },
       createBuildNamespacedArtifactPublication: publication,
-      readBuildNamespacedArtifactPublication: publication,
+      buildToStreamSelectWebglBuild: { dryRun: false, url: { link: null, watchPath: "/watch/webgl/team/game", mode: "pinned", artifact: "built", publication: "release" }, previous: null },
+      buildToStreamWebglBuilds: { urls: [], builds: [] },
     };
     if (!(field in results)) throw new Error(`unexpected API call ${field}`);
     return new Response(JSON.stringify({ data: { [field]: results[field] } }), { status: 200 });
@@ -66,7 +67,10 @@ it("uses the existing authenticated GraphQL path throughout streaming and WebGL 
     ["projects", "deploy", "game", "--artifact", "built", "--deployment", "player"],
     ["projects", "publish", "game", "--deployment", "player", "--alias", "play-game"],
     ["projects", "publish-files", "game", "--artifact", "built", "--publication", "release"],
+    ["projects", "webgl-builds", "game"],
     ["projects", "select-webgl", "game", "--publication", "release"],
+    ["projects", "select-webgl", "other/game", "--link", "lobby", "--artifact", "built", "--dry-run"],
+    ["projects", "select-webgl", "game", "--link", "lobby", "--latest"],
     ["projects", "follow-latest", "game", "--webgl"],
   ]) {
     const errors: string[] = [];
@@ -80,10 +84,13 @@ it("uses the existing authenticated GraphQL path throughout streaming and WebGL 
     .toEqual({ alias: "play-game", targetRef: { kind: "StreamingDeployment", name: "player" } });
   expect(calls.find(c => c.field === "createBuildNamespacedArtifactPublication")?.variables.input.spec)
     .toEqual({ artifactRef: { name: "built", uid: "artifact" }, desiredState: "Published" });
-  expect(calls.at(-3)).toMatchObject({ field: "patchBuildNamespacedBuildProject", variables: { input: {
-    metadata: { resourceVersion: "9" }, spec: { webgl: { releasePolicy: "pinned" }, webglPublicationRef: { name: "release", uid: "publication" } },
-  } } });
-  expect(calls.at(-1)).toMatchObject({ field: "patchBuildNamespacedBuildProject", variables: { input: {
-    metadata: { resourceVersion: "9" }, spec: { webgl: { releasePolicy: "latest" } },
-  } } });
+  const game = { cluster: "appmana-cluster-03", namespace: "team", project: "game" };
+  expect(calls.find(c => c.field === "buildToStreamWebglBuilds")?.variables).toEqual(game);
+  expect(calls.filter(c => c.field === "buildToStreamSelectWebglBuild").map(c => c.variables)).toEqual([
+    { ...game, publication: "release" },
+    { ...game, namespace: "other", link: "lobby", artifact: "built", dryRun: true },
+    { ...game, link: "lobby", latest: true },
+    { ...game, latest: true, dryRun: false },
+  ]);
+  expect(calls.filter(c => c.field === "patchBuildNamespacedBuildProject")).toHaveLength(1);
 });

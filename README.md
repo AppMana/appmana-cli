@@ -30,6 +30,8 @@ appmana login                 # OAuth device authorization; opens a verification
 appmana whoami
 appmana projects list
 appmana projects build <project> --revision main --webgl
+appmana projects webgl-builds <project>                                  # WebGL URLs and the builds they can play
+appmana projects select-webgl <project> --link <link> --artifact <build>  # or --latest
 appmana build-requests history
 ```
 

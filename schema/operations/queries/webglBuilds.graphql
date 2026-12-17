@@ -1,0 +1,61 @@
+query getWebglBuilds($cluster: String!, $namespace: String!, $project: String!) {
+  buildToStreamWebglBuilds(cluster: $cluster, namespace: $namespace, project: $project) {
+    urls { link watchPath mode artifact publication }
+    builds { artifact uid revision createdAt state publication }
+  }
+}
+
+mutation selectWebglBuild($cluster: String!, $namespace: String!, $project: String!, $link: String, $artifact: String, $publication: String, $latest: Boolean, $dryRun: Boolean) {
+  buildToStreamSelectWebglBuild(cluster: $cluster, namespace: $namespace, project: $project, link: $link, artifact: $artifact, publication: $publication, latest: $latest, dryRun: $dryRun) {
+    dryRun
+    url { link watchPath mode artifact publication }
+    previous { link watchPath mode artifact publication }
+  }
+}
+
+query webglBuildResources($cluster: String!, $namespace: String!, $project: String!, $projectSelector: String!) {
+  readBuildNamespacedBuildProject(cluster: $cluster, namespace: $namespace, name: $project) {
+    metadata { name namespace uid resourceVersion deletionTimestamp annotations }
+    spec { targets { webgl } webgl { releasePolicy } webglPublicationRef { name uid } }
+    status { webglPublicationRef { name uid } }
+  }
+  listBuildNamespacedBuildArtifact(cluster: $cluster, namespace: $namespace, labelSelector: $projectSelector) {
+    items {
+      metadata { name uid deletionTimestamp }
+      spec {
+        createdAt
+        revision
+        projectRef { namespace name uid }
+        oci { digest }
+        webgl { oci { digest } }
+        delivery { kind }
+      }
+    }
+  }
+  listBuildNamespacedArtifactPublication(cluster: $cluster, namespace: $namespace) {
+    items {
+      metadata { name uid deletionTimestamp }
+      spec { artifactRef { name uid } desiredState }
+      status { phase }
+    }
+  }
+  listBuildNamespacedArtifactAlias(cluster: $cluster, namespace: $namespace) {
+    items {
+      metadata { name resourceVersion deletionTimestamp }
+      spec { alias targetRef { kind name } }
+    }
+  }
+}
+
+query webglPublicationBinding($cluster: String!, $namespace: String!, $name: String!) {
+  readBuildNamespacedArtifactPublication(cluster: $cluster, namespace: $namespace, name: $name) {
+    metadata { uid }
+    status { phase binding }
+  }
+}
+
+mutation createArtifactPublication($cluster: String!, $namespace: String!, $input: ArtifactPublicationInput!) {
+  createBuildNamespacedArtifactPublication(cluster: $cluster, namespace: $namespace, input: $input) {
+    metadata { name namespace uid }
+  }
+}

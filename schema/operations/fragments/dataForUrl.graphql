@@ -1,6 +1,7 @@
 fragment dataForUrl on DataForUrl {
   artifactId
   delivery
+  readiness
   fallbackUrl
   analytics {
     metaPixelIds

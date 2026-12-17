@@ -3,12 +3,14 @@ mutation updateBuildProject(
   $namespace: String!
   $name: String!
   $mergePatch: JSON!
+  $dryRun: String
 ) {
   patchBuildNamespacedBuildProject(
     cluster: $cluster
     namespace: $namespace
     name: $name
     input: $mergePatch
+    dryRun: $dryRun
   ) {
     ...buildProject
   }

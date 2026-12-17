@@ -1381,6 +1381,9 @@ export const inputTypes: Record<string, InputType> = {
       },
       {
         "name": "StreamingDeployment"
+      },
+      {
+        "name": "ArtifactPublication"
       }
     ]
   },
@@ -24869,6 +24872,45 @@ export const inputTypes: Record<string, InputType> = {
   "UUID": {
     "kind": "scalar",
     "description": "A universally unique identifier as defined by [RFC 4122](https://tools.ietf.org/html/rfc4122)."
+  },
+  "WebglBuildState": {
+    "kind": "enum",
+    "values": [
+      {
+        "name": "published",
+        "description": "Public; a URL can play it."
+      },
+      {
+        "name": "preparing",
+        "description": "Being copied to public delivery."
+      },
+      {
+        "name": "withdrawn",
+        "description": "Was public and no longer is."
+      },
+      {
+        "name": "unpublished",
+        "description": "Never published."
+      }
+    ]
+  },
+  "WebglUrlMode": {
+    "kind": "enum",
+    "description": "What a WebGL URL plays.",
+    "values": [
+      {
+        "name": "latest",
+        "description": "The project's own URL: the newest successful WebGL build, published automatically."
+      },
+      {
+        "name": "project",
+        "description": "A link: whatever the project's own URL plays."
+      },
+      {
+        "name": "pinned",
+        "description": "One chosen build, until another is selected."
+      }
+    ]
   },
   "WorkspaceClaimInput": {
     "kind": "input",

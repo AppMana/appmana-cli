@@ -145,29 +145,10 @@ describe("project streaming publication", () => {
   });
 });
 
-describe("project file publication and WebGL selection", () => {
+describe("project file publication", () => {
   const publish = projectCommands.find(spec => spec.verb === "publish-files")!;
-  const select = projectCommands.find(spec => spec.verb === "select-webgl")!;
   const fileArtifact = () => ({ ...artifact(), metadata: { uid: "artifact-uid" } });
   const releaseProject = () => ({ ...project, metadata: { ...project.metadata, resourceVersion: "42" }, spec: { webglPublicationRef: { name: "previous", uid: "previous-uid" } } });
-  const publication = () => ({ metadata: { uid: "publication-uid" },
-    spec: { artifactRef: { name: "built", uid: "artifact-uid" }, desiredState: "Published" },
-    status: {
-      phase: "Published",
-      binding: {
-        kind: "webgl",
-        artifactUID: "artifact-uid",
-        entrypoint: "index.html",
-        files: {
-          "index.html": { contentType: "text/html" },
-          "Build/Game.loader.js": { contentType: "text/javascript" },
-          "Build/Game.framework.js.br": { contentEncoding: "br" },
-          "Build/Game.data.br": { contentEncoding: "br" },
-          "Build/Game.wasm.br": { contentEncoding: "br" },
-        },
-      },
-    },
-  });
   const execute = (spec: typeof publish, args: string[]) => spec.run(context, parseCommand(spec, ["game", ...args]));
   beforeEach(() => run.mockReset());
 
@@ -214,47 +195,6 @@ describe("project file publication and WebGL selection", () => {
     run.mockResolvedValueOnce(releaseProject()).mockResolvedValueOnce(a);
     await expect(execute(publish, ["--artifact", "built", "--publication", "release"])).rejects.toThrow(/artifact UID/);
     expect(run).toHaveBeenCalledTimes(2);
-  });
-
-  it.each([false, true])("selects only the UID-bound release with a guarded minimal patch (dryRun=%s)", async dryRun => {
-    run.mockResolvedValueOnce(releaseProject()).mockResolvedValueOnce(publication()).mockResolvedValueOnce(fileArtifact()).mockResolvedValueOnce({});
-    const result = await execute(select, ["--publication", "release", ...(dryRun ? ["--dry-run"] : [])]);
-    expect(result).toMatchObject({ dryRun, previousPublication: { name: "previous", uid: "previous-uid" } });
-    expect(run.mock.calls[3][2].input).toEqual({
-      metadata: { resourceVersion: "42" },
-      spec: { webgl: { releasePolicy: "pinned" }, webglPublicationRef: { name: "release", uid: "publication-uid" } },
-    });
-    expect(run.mock.calls[3][2].dryRun).toBe(dryRun ? "All" : undefined);
-  });
-
-  it.each(["phase", "desiredState", "deleting", "artifactUID", "kind", "bindingUID", "publicationUID", "version"])("refuses unsafe WebGL selection: %s", async failure => {
-    const p = publication(), project = releaseProject();
-    if (failure === "phase") p.status.phase = "Pending";
-    if (failure === "desiredState") p.spec.desiredState = "Withdrawn";
-    if (failure === "deleting") Object.assign(p.metadata, { deletionTimestamp: "now" });
-    if (failure === "artifactUID") p.spec.artifactRef.uid = "old";
-    if (failure === "kind") p.status.binding.kind = "download";
-    if (failure === "bindingUID") p.status.binding.artifactUID = "old";
-    if (failure === "publicationUID") p.metadata.uid = "";
-    if (failure === "version") project.metadata.resourceVersion = "";
-    run.mockResolvedValueOnce(project).mockResolvedValueOnce(p).mockResolvedValueOnce(fileArtifact());
-    await expect(execute(select, ["--publication", "release"])).rejects.toThrow();
-    expect(run.mock.calls.length).toBeLessThanOrEqual(3);
-  });
-
-  it.each([false, true])("refuses WebGL selection (dryRun=%s) when publication uses .unityweb instead of required Brotli player files", async dryRun => {
-    const p = publication();
-    p.status.binding.files = {
-      "index.html": { contentType: "text/html" },
-      "Build/Game.loader.js": { contentType: "text/javascript" },
-      "Build/Game.framework.js.unityweb": { contentEncoding: "gzip" },
-      "Build/Game.data.unityweb": { contentEncoding: "gzip" },
-      "Build/Game.wasm.unityweb": { contentEncoding: "gzip" },
-    } as any;
-    run.mockResolvedValueOnce(releaseProject()).mockResolvedValueOnce(p).mockResolvedValueOnce(fileArtifact());
-    await expect(execute(select, ["--publication", "release", ...(dryRun ? ["--dry-run"] : [])]))
-      .rejects.toThrow(/\.framework\.js\.br/);
-    expect(run).toHaveBeenCalledTimes(3);
   });
 });
 
@@ -443,41 +383,15 @@ describe("projects webgl-manifest", () => {
 describe("projects follow-latest workflow", () => {
   beforeEach(() => run.mockReset());
 
-  it("restores WebGL follow-latest and clears legacy Harbor export pin on a WebGL-only project", async () => {
-    const followCmd = projectCommands.find(spec => spec.verb === "follow-latest");
-    expect(followCmd).toBeDefined();
-    run
-      .mockResolvedValueOnce({
-        metadata: { uid: "project-uid", resourceVersion: "47" },
-        spec: {
-          targets: { linux: false, windows: false, webgl: true },
-          webgl: { graphicsApIs: ["WebGPU", "OpenGLES3"] },
-          webglPublicationRef: { name: "tennis-webgl-eef7d52a", uid: "9115d487" },
-        },
-      })
-      .mockResolvedValueOnce({ metadata: { resourceVersion: "48" }, spec: { webgl: { releasePolicy: "latest" } } });
-
-    const result = await followCmd!.run(context, parseCommand(followCmd!, ["propaganda-tennis"])) as any;
-    expect(result).toMatchObject({
-      dryRun: false,
-      webgl: {
-        mode: "latest",
-        previousPublication: { name: "tennis-webgl-eef7d52a", uid: "9115d487" },
-      },
-    });
+  it("returns a WebGL-only project's own URL to the latest build through the website's selection", async () => {
+    const followCmd = projectCommands.find(spec => spec.verb === "follow-latest")!;
+    const selection = { dryRun: false, url: { mode: "latest" }, previous: { mode: "pinned", publication: "release-1" } };
+    run.mockResolvedValueOnce({ metadata: { uid: "project-uid" }, spec: { targets: { linux: false, windows: false, webgl: true } } })
+      .mockResolvedValueOnce(selection);
+    const documents = { selectWebglBuild: {} as any };
+    expect(await followCmd.run({ ...context, documents }, parseCommand(followCmd, ["game"]))).toMatchObject({ dryRun: false, webgl: selection });
     expect(run).toHaveBeenCalledTimes(2);
-    expect(run.mock.calls[1][2]).toEqual({
-      cluster: DEFAULT_CONFIG.cluster,
-      namespace: "ws",
-      name: "propaganda-tennis",
-      input: {
-        metadata: { resourceVersion: "47" },
-        spec: {
-          webgl: { releasePolicy: "latest" },
-          webglPublicationRef: null,
-        },
-      },
-    });
+    expect(run.mock.calls[1].slice(1)).toEqual([documents.selectWebglBuild, { cluster: DEFAULT_CONFIG.cluster, namespace: "ws", project: "game", latest: true, dryRun: false }]);
   });
 
   it("restores StreamingDeployment follow-latest when --deployment is specified or project is streaming-only", async () => {
