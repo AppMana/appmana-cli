@@ -1,10 +1,10 @@
-import { approvalNeeded, authorizeRepository, ensureLinked, githubApproval } from "./github-onboarding";
+import { approvalNeeded, authorizeRepository, ensureLinked, githubApprovalWait, githubApproval } from "./github-onboarding";
 import { execFileSync } from "node:child_process";
 import { lstatSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, relative, resolve, sep, isAbsolute } from "node:path";
 import { parse } from "graphql";
 import { parseAllDocuments, stringify } from "yaml";
-import { CliError, usageError } from "../errors";
+import { usageError } from "../errors";
 import { parseTarget } from "../target";
 import { parseGitHubRemote, repositoryUrl } from "../git/github-repository";
 import { runOperation } from "./manual";
@@ -166,16 +166,7 @@ export const projectInitCommands: CommandSpec[] = [
         return { ...target, repository: repo, branch, settings: file, sync: grant };
       }
       const show = githubApproval(context, Boolean(args.values["no-browser"]));
-      const seconds = Number(args.values.timeout ?? 600);
-      if (!Number.isFinite(seconds) || seconds < 0) throw usageError("Use a nonnegative --timeout in seconds.");
-      const deadline = Date.now() + seconds * 1000;
-      const wait = async (check: () => Promise<boolean>) => {
-        while (!await check()) {
-          const remaining = deadline - Date.now();
-          if (remaining <= 0) throw new CliError("FORBIDDEN", "Timed out waiting for GitHub approval. Run projects enroll to resume.");
-          await (context.sleep ?? (ms => new Promise(resolve => setTimeout(resolve, ms))))(Math.min(10_000, remaining));
-        }
-      };
+      const wait = githubApprovalWait(context, args.values);
       await wait(() => ensureLinked(context, show));
       const binding = `${name.slice(0, 56).replace(/-+$/, "")}-source`;
       const withNamespace = (resource: Settings, spec: object) => ({ ...resource, metadata: { ...resource.metadata, namespace }, spec });

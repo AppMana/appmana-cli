@@ -15,6 +15,7 @@ import { manualCommands } from "./commands/manual";
 import { operationCommandSpecs } from "./commands/operation-table";
 import { projectCommands } from "./commands/projects";
 import { projectInitCommands } from "./commands/project-init";
+import { projectDependencies } from "./commands/project-dependencies";
 import { projectSettingsSyncCommands } from "./commands/project-settings-sync";
 import { schemaCommands } from "./commands/schema";
 import { sessionCommands } from "./commands/sessions";
@@ -39,7 +40,7 @@ export type MainOptions = {
 };
 
 export const defaultRegistry = (extra: CommandSpec[] = []): CommandRegistry =>
-  new CommandRegistry().add(...manualCommands, ...accountCommands, ...membershipCommands, ...accountModerationCommands, ...lfsCommands, ...signalingHostCommands, ...harborCommands, ...unityCommands, ...sessionCommands, ...generatedCommandSpecs(generatedCommands), ...operationCommandSpecs(websiteOperations), ...buildRequestCommands, ...projectCommands, ...projectInitCommands, ...projectSettingsSyncCommands, ...schemaCommands, ...extra);
+  new CommandRegistry().add(projectDependencies, ...manualCommands, ...accountCommands, ...membershipCommands, ...accountModerationCommands, ...lfsCommands, ...signalingHostCommands, ...harborCommands, ...unityCommands, ...sessionCommands, ...generatedCommandSpecs(generatedCommands), ...operationCommandSpecs(websiteOperations), ...buildRequestCommands, ...projectCommands, ...projectInitCommands, ...projectSettingsSyncCommands, ...schemaCommands, ...extra);
 export const defaultDocuments = generatedDocuments;
 
 const VERB_ORDER = ["list", "list-all", "get", "get-status", "watch", "logs", "create", "replace", "replace-status", "patch", "patch-status", "delete", "delete-all"];

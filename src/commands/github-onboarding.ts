@@ -1,6 +1,6 @@
 import { spawn } from "node:child_process";
 import { parse } from "graphql";
-import { CliError } from "../errors";
+import { CliError, usageError } from "../errors";
 import { runOperation } from "./manual";
 import type { CommandContext } from "./registry";
 
@@ -59,4 +59,17 @@ export async function authorizeRepository(context: CommandContext, target: { clu
 
 export function approvalNeeded(error: unknown) {
   return error instanceof CliError && /linked GitHub account must have access|Repository authorization is unavailable/.test(error.message);
+}
+
+export function githubApprovalWait(context: CommandContext, values: { timeout?: unknown }) {
+  const seconds = Number(values.timeout ?? 600);
+  if (!Number.isFinite(seconds) || seconds < 0) throw usageError("Use a nonnegative --timeout in seconds.");
+  const deadline = Date.now() + seconds * 1000;
+  return async (check: () => Promise<boolean>) => {
+    while (!await check()) {
+      const remaining = deadline - Date.now();
+      if (remaining <= 0) throw new CliError("FORBIDDEN", "Timed out waiting for GitHub approval. Run the command again to resume.");
+      await (context.sleep ?? (ms => new Promise(resolve => setTimeout(resolve, ms))))(Math.min(10_000, remaining));
+    }
+  };
 }
